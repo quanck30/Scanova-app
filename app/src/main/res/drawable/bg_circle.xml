@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  上部の帯の飾りの円（3.5）。色は白にしておき、使う側で android:backgroundTint を付けて色を変える。
+  1つのファイルで、色違いの円を何個でも作れる。
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="@color/mobile_white" />
+</shape>

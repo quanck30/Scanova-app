@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ロゴを載せる白いタイル（文字入りのロゴは緑の上に直接置かない：3.5b） -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/mobile_white" />
+    <corners android:radius="@dimen/radius_logo_tile" />
+</shape>

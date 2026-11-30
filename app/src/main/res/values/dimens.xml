@@ -57,4 +57,14 @@
     <!-- ログイン画面：上部の帯の高さと、白いシートの上端の位置（3.5b：全状態で同じ位置） -->
     <dimen name="size_login_header">340dp</dimen>
     <dimen name="space_sheet_top">300dp</dimen>
+    <!--
+      ログイン画面の上部の飾りの円（3.5）の大きさと位置。Figma の値そのまま。
+      円が帯の外にはみ出す形なので、位置にはマイナスの値もある。
+    -->
+    <dimen name="login_circle_large_size">280dp</dimen>
+    <dimen name="login_circle_large_start">168dp</dimen>
+    <dimen name="login_circle_large_top">-72dp</dimen>
+    <dimen name="login_circle_small_size">152dp</dimen>
+    <dimen name="login_circle_small_start">-48dp</dimen>
+    <dimen name="login_circle_small_top">180dp</dimen>
 </resources>

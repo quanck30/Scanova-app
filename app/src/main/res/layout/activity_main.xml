@@ -1,12 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   アプリでただ1つの Activity の画面。中身は NavHostFragment だけ。
-  NavHostFragment は「画面を入れる枠」で、nav_graph.xml に従って Fragment を入れ替える。
+  NavHostFragment は「画面を入れる枠」で、app:navGraph の地図（nav_graph.xml）に従って Fragment を入れ替える。
   app:defaultNavHost="true" で、端末の「戻る」を押したとき、アプリを閉じずに前の Fragment に戻る。
-
-  app:navGraph="@navigation/nav_graph" はまだ書かない。
-  nav_graph.xml にまだ最初の画面（startDestination）がなく、渡すと起動時に落ちるため。
-  M-001（ログイン）を作るときに足す。
 -->
 <androidx.fragment.app.FragmentContainerView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -16,4 +12,5 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     app:defaultNavHost="true"
+    app:navGraph="@navigation/nav_graph"
     tools:context=".MainActivity" />

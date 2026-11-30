@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 入力欄の箱（m/TextField State=Error）：赤い太い枠線 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/mobile_card" />
+    <stroke
+        android:width="2dp"
+        android:color="@color/color_error" />
+    <corners android:radius="@dimen/radius_16" />
+</shape>

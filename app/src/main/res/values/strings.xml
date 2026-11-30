@@ -1,3 +1,21 @@
 <resources>
     <string name="app_name">Scanova</string>
+
+    <!-- 共通：先生への連絡案内（m/TeacherNote） -->
+    <string name="teacher_note_title">スマートフォンを紛失・故障したとき</string>
+    <string name="teacher_note_body">このアプリからは手続きできません。担当の先生に連絡してください。</string>
+
+    <!-- 共通：パスワード欄の「表示」ボタン -->
+    <string name="password_show">表示</string>
+    <string name="password_hide">隠す</string>
+
+    <!-- M-001 ログイン -->
+    <string name="login_logo_description">Scanova</string>
+    <string name="login_title">ログイン</string>
+    <string name="login_subtitle">学籍番号とパスワードを入力してください</string>
+    <string name="login_id_label">ログインID（学籍番号）</string>
+    <string name="login_id_placeholder">例：25001</string>
+    <string name="login_password_label">パスワード</string>
+    <string name="login_password_placeholder">パスワード</string>
+    <string name="login_button">ログイン</string>
 </resources>
