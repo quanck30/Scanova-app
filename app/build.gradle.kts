@@ -29,6 +29,11 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+    buildFeatures {
+        // XML レイアウトごとに「〇〇Binding」クラスを自動で作る（例：activity_main.xml → ActivityMainBinding）。
+        // findViewById と違い、ID の打ち間違いや型の取り違えがビルド時に分かる。
+        viewBinding = true
+    }
 }
 
 dependencies {
