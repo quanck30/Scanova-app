@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  画面遷移の地図。画面（Fragment）とその間の移動（action）をここに書く。
+  まだ画面がないので空。最初の画面（M-001 ログイン）を足すときに
+  app:startDestination（アプリを開いたときに最初に出す画面）も書く。
+  startDestination がないままこの地図を NavHostFragment に渡すと、起動時に落ちる。
+-->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/nav_graph" />
