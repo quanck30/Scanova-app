@@ -42,6 +42,12 @@ dependencies {
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.core.ktx)
     implementation(libs.material)
+    // 画面遷移：1つの Activity の中で Fragment を入れ替える（NavHostFragment・nav_graph.xml）
+    implementation(libs.androidx.navigation.fragment.ktx)
+    // 画面とデータの分け方：ViewModel（画面の回転などで Activity/Fragment が作り直されても状態を保つ）と
+    // LiveData（値が変わったら画面に知らせる。画面が見えている間だけ通知するので、閉じた画面を触って落ちない）
+    implementation(libs.androidx.lifecycle.viewmodel.ktx)
+    implementation(libs.androidx.lifecycle.livedata.ktx)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
