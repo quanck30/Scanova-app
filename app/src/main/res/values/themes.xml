@@ -22,6 +22,8 @@
         <item name="colorOnSurfaceVariant">@color/mobile_text_sub</item>
         <!-- 区切り線 -->
         <item name="colorOutlineVariant">@color/mobile_line</item>
+        <!-- エラー -->
+        <item name="colorError">@color/color_error</item>
 
         <!--
           Material3 の部品は「角の大きさの段階」を見て丸みを決める。
