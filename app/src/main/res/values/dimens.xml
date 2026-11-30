@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  余白・大きさ・角の丸み。正本は Figma の変数コレクション Scanova/Size と画面設計書 3.6。
+  余白は 4 の倍数だけを使う（3.6）。数字をレイアウトに直接書かず、ここから使う（U9）。
+-->
+<resources>
+    <!--
+      余白の目安（3.6）：部品の中の小さな間は 4・8、部品どうしは 12・16、
+      かたまりどうしは 24・32、画面の左右は 24。
+    -->
+    <dimen name="space_4">4dp</dimen>
+    <dimen name="space_8">8dp</dimen>
+    <dimen name="space_12">12dp</dimen>
+    <dimen name="space_16">16dp</dimen>
+    <dimen name="space_20">20dp</dimen>
+    <dimen name="space_24">24dp</dimen>
+    <dimen name="space_32">32dp</dimen>
+    <dimen name="space_40">40dp</dimen>
+    <dimen name="space_48">48dp</dimen>
+
+    <!-- タップできる部分の最小の大きさ（U3） -->
+    <dimen name="size_touch">48dp</dimen>
+    <!-- ボタン・入力欄の高さ -->
+    <dimen name="size_field">52dp</dimen>
+    <!-- 下のタブの高さ。Figma に変数がないため、画面設計書 3.6 の値を使う -->
+    <dimen name="size_tab_bar">72dp</dimen>
+
+    <!-- 角の丸み（3.6）：入力欄・ボタン 16、カード 16〜24、シートの上 32 -->
+    <dimen name="radius_16">16dp</dimen>
+    <dimen name="radius_24">24dp</dimen>
+    <dimen name="radius_32">32dp</dimen>
+</resources>
