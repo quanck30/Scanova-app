@@ -6,8 +6,11 @@ import android.text.method.PasswordTransformationMethod
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import ecccomp.quan.scanova.app.R
@@ -53,12 +56,30 @@ class LoginFragment : Fragment() {
             showPassword(visible)
         }
 
+        viewModel.loginIdError.observe(viewLifecycleOwner) { errorRes ->
+            showFieldError(binding.loginIdBox, binding.loginIdErrorRow, binding.loginIdError, errorRes)
+        }
+        viewModel.passwordError.observe(viewLifecycleOwner) { errorRes ->
+            showFieldError(binding.passwordBox, binding.passwordErrorRow, binding.passwordError, errorRes)
+        }
+
+        // doAfterTextChanged：欄の文字が変わるたびに { } の中が呼ばれる（core-ktx の便利な関数）
+        binding.loginIdInput.doAfterTextChanged { text ->
+            viewModel.onLoginIdChanged(text.toString())
+        }
+        binding.passwordInput.doAfterTextChanged { text ->
+            viewModel.onPasswordChanged(text.toString())
+        }
+
         binding.passwordToggle.setOnClickListener {
             viewModel.onPasswordToggleClicked()
         }
 
         binding.loginButton.setOnClickListener {
-            // 未入力のチェックは次の変更で、API（A-01 ログイン）の呼び出しはその後で作る
+            viewModel.onLoginClicked(
+                binding.loginIdInput.text.toString(),
+                binding.passwordInput.text.toString()
+            )
         }
     }
 
@@ -78,6 +99,22 @@ class LoginFragment : Fragment() {
             val statusBarTop = insets.getInsets(WindowInsetsCompat.Type.statusBars()).top
             v.setPadding(v.paddingLeft, baseTop + statusBarTop, v.paddingRight, v.paddingBottom)
             insets
+        }
+    }
+
+    /**
+     * 欄のエラーを出す／消す（M-001 ②）。
+     * エラーがあるとき：箱を赤い太枠にし、欄の下にアイコン付きのエラー文を出す。
+     * errorRes が null のとき：元の枠に戻し、エラー文を隠す。
+     */
+    private fun showFieldError(box: LinearLayout, errorRow: View, errorText: TextView, errorRes: Int?) {
+        if (errorRes == null) {
+            box.setBackgroundResource(R.drawable.bg_text_field)
+            errorRow.visibility = View.GONE
+        } else {
+            box.setBackgroundResource(R.drawable.bg_text_field_error)
+            errorText.setText(errorRes)
+            errorRow.visibility = View.VISIBLE
         }
     }
 
