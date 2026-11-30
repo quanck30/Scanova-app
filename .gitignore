@@ -13,3 +13,6 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# 設計書（Notion から書き出したコピー。GitHub には上げない）
+docs/
