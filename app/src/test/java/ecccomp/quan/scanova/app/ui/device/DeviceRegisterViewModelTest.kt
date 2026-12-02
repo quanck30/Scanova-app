@@ -37,4 +37,30 @@ class DeviceRegisterViewModelTest {
 
         assertEquals(false, viewModel.navigateToLogin.value)
     }
+
+    @Test
+    fun 最初はホームへ移る合図は出ていない() {
+        val viewModel = DeviceRegisterViewModel()
+
+        assertEquals(false, viewModel.navigateToHome.value)
+    }
+
+    @Test
+    fun この端末を登録するを押すとホームへ移る合図が出る() {
+        val viewModel = DeviceRegisterViewModel()
+
+        viewModel.onRegisterClicked()
+
+        assertEquals(true, viewModel.navigateToHome.value)
+    }
+
+    @Test
+    fun ホームへ移し終えたと伝えると合図が戻る() {
+        val viewModel = DeviceRegisterViewModel()
+        viewModel.onRegisterClicked()
+
+        viewModel.onNavigatedToHome()
+
+        assertEquals(false, viewModel.navigateToHome.value)
+    }
 }

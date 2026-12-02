@@ -285,7 +285,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
 
-        <!-- 押したときの処理（A-05 端末登録）は、API を呼ぶ変更で足す -->
+        <!-- いまは押すと M-002 へ移るだけ（仮）。端末登録（A-05）は、API を呼ぶ変更で足す -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/registerButton"
             android:layout_width="match_parent"

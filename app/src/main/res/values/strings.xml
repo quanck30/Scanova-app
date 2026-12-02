@@ -45,4 +45,19 @@
     <string name="device_rule_change_by_teacher">あとで端末を変えるときは、担当の先生に手続きしてもらいます。</string>
     <string name="device_register_button">この端末を登録する</string>
     <string name="device_logout">ログアウト</string>
+
+    <!-- 下の4つのタブ（3.5） -->
+    <string name="tab_home">ホーム</string>
+    <string name="tab_attendance">出席</string>
+    <string name="tab_requests">申請</string>
+    <string name="tab_account">アカウント</string>
+
+    <!--
+      タブの画面の上部の画面名。ホームは Figma のとおり。
+      M-005・M-006・M-009 は、それぞれの画面を作るときに Figma を見て直す（いまはタブと同じ名前）。
+    -->
+    <string name="home_title">ホーム</string>
+    <string name="attendance_title">出席</string>
+    <string name="requests_title">申請</string>
+    <string name="account_title">アカウント</string>
 </resources>

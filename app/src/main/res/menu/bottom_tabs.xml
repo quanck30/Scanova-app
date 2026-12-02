@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  下の4つのタブ（3.5・3.5b）。
+  各項目の id は nav_graph.xml の画面（fragment）の id と同じにする。
+  MainActivity は「押されたタブの id ＝ 移る先の画面の id」として使うため。
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/homeFragment"
+        android:icon="@drawable/ic_tab_home"
+        android:title="@string/tab_home" />
+    <item
+        android:id="@+id/attendanceFragment"
+        android:icon="@drawable/ic_tab_attendance"
+        android:title="@string/tab_attendance" />
+    <item
+        android:id="@+id/requestsFragment"
+        android:icon="@drawable/ic_tab_requests"
+        android:title="@string/tab_requests" />
+    <item
+        android:id="@+id/accountFragment"
+        android:icon="@drawable/ic_tab_account"
+        android:title="@string/tab_account" />
+</menu>

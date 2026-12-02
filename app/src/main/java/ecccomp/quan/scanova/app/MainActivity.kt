@@ -7,11 +7,15 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
+import androidx.navigation.NavController
+import androidx.navigation.NavOptions
+import androidx.navigation.fragment.NavHostFragment
 import ecccomp.quan.scanova.app.databinding.ActivityMainBinding
 
 /**
  * アプリでただ1つの Activity。
- * 自分では画面を持たず、NavHostFragment（activity_main.xml）という「枠」を置くだけ。
+ * 自分では画面を持たず、NavHostFragment（activity_main.xml）という「枠」と、下のタブを置くだけ。
  * 各画面は Fragment として作り、nav_graph.xml に従ってこの枠の中で入れ替わる。
  */
 class MainActivity : AppCompatActivity() {
@@ -42,6 +46,46 @@ class MainActivity : AppCompatActivity() {
             val bottom = maxOf(systemBars.bottom, keyboard.bottom)
             v.setPadding(systemBars.left, 0, systemBars.right, bottom)
             insets
+        }
+
+        // 画面を入れる枠（NavHostFragment）から、画面を移す係（NavController）を取り出す
+        val navHost = supportFragmentManager.findFragmentById(R.id.navHost) as NavHostFragment
+        connectBottomTabs(navHost.navController)
+    }
+
+    /**
+     * 下のタブと画面の移動をつなぐ。
+     *
+     * Navigation には、これを1行でする setupWithNavController（navigation-ui ライブラリ）もある。
+     * ただ、それは「戻る」でアプリの最初の画面（ログイン）へ戻ろうとする。
+     * このアプリは、ホームに来るときにログインまでの履歴を消すので、うまく動かない。
+     * そのため、ここで自分でつなぐ（ライブラリも増やさずに済む）。
+     */
+    private fun connectBottomTabs(navController: NavController) {
+        // ① タブが押されたら、そのタブの画面へ移る（タブの id ＝ nav_graph.xml の画面の id）。
+        //    setPopUpTo(ホーム)：移る前に、履歴をホームまで戻す。こうすると履歴はいつも「ホーム → 今のタブ」の2つまでになり、
+        //    どのタブで「戻る」を押してもホームに戻る（ホームで押すとアプリを閉じる）。
+        //    setLaunchSingleTop(true)：今いるのと同じ画面へは、もう1つ重ねて作らない。
+        val tabOptions = NavOptions.Builder()
+            .setPopUpTo(R.id.homeFragment, false)
+            .setLaunchSingleTop(true)
+            .build()
+        binding.bottomNav.setOnItemSelectedListener { item ->
+            navController.navigate(item.itemId, null, tabOptions)
+            true
+        }
+
+        // ② 画面が変わるたびに呼ばれる。
+        //    ・タブの画面なら下のタブを出し、その画面のタブを「今のタブ」にする
+        //      （「戻る」でホームに戻ったときも、ホームのタブに色が付くように）。
+        //    ・それ以外（ログイン・M-012・M-010）なら下のタブを隠す。
+        navController.addOnDestinationChangedListener { _, destination, _ ->
+            // 下のタブの中に、移った先の画面と同じ id の項目があるか（なければ null）
+            val tab = binding.bottomNav.menu.findItem(destination.id)
+            binding.bottomNav.isVisible = tab != null
+            if (tab != null) {
+                tab.isChecked = true
+            }
         }
     }
 }

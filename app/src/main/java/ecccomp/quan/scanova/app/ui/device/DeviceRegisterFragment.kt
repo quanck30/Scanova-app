@@ -51,6 +51,17 @@ class DeviceRegisterFragment : Fragment() {
             }
         }
 
+        viewModel.navigateToHome.observe(viewLifecycleOwner) { shouldNavigate ->
+            if (shouldNavigate) {
+                findNavController().navigate(R.id.action_device_to_home)
+                viewModel.onNavigatedToHome()
+            }
+        }
+
+        binding.registerButton.setOnClickListener {
+            viewModel.onRegisterClicked()
+        }
+
         binding.logoutButton.setOnClickListener {
             viewModel.onLogoutClicked()
         }
