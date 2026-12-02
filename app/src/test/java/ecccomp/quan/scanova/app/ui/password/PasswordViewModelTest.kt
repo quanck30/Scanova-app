@@ -1,0 +1,54 @@
+package ecccomp.quan.scanova.app.ui.password
+
+import androidx.arch.core.executor.testing.InstantTaskExecutorRule
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+
+/** M-012 パスワード設定画面の ViewModel（PasswordViewModel）のテスト */
+class PasswordViewModelTest {
+
+    // LiveData を JUnit で動かすためのルール（理由は LoginViewModelTest のコメントを参照）
+    @get:Rule
+    val instantTaskExecutorRule = InstantTaskExecutorRule()
+
+    @Test
+    fun 最初はどちらの欄も隠れている() {
+        val viewModel = PasswordViewModel()
+
+        assertEquals(false, viewModel.isNewPasswordVisible.value)
+        assertEquals(false, viewModel.isConfirmPasswordVisible.value)
+    }
+
+    @Test
+    fun 新しいパスワードの表示を押してもう一度押すと隠れる() {
+        val viewModel = PasswordViewModel()
+
+        viewModel.onNewPasswordToggleClicked()
+        assertEquals(true, viewModel.isNewPasswordVisible.value)
+
+        viewModel.onNewPasswordToggleClicked()
+        assertEquals(false, viewModel.isNewPasswordVisible.value)
+    }
+
+    @Test
+    fun 確認の表示を押してもう一度押すと隠れる() {
+        val viewModel = PasswordViewModel()
+
+        viewModel.onConfirmPasswordToggleClicked()
+        assertEquals(true, viewModel.isConfirmPasswordVisible.value)
+
+        viewModel.onConfirmPasswordToggleClicked()
+        assertEquals(false, viewModel.isConfirmPasswordVisible.value)
+    }
+
+    @Test
+    fun 片方を表示してももう片方は隠れたまま() {
+        val viewModel = PasswordViewModel()
+
+        viewModel.onNewPasswordToggleClicked()
+
+        assertEquals(true, viewModel.isNewPasswordVisible.value)
+        assertEquals(false, viewModel.isConfirmPasswordVisible.value)
+    }
+}
