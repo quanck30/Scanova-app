@@ -1,0 +1,38 @@
+# CI（継続的インテグレーション）：GitHub に push するたびに、GitHub のサーバーで
+# アプリのビルドとテストを自動で動かす。自分の PC で忘れても、壊れたコードに気づける。
+#
+# ローカルで動かすコマンドと同じことをする（CLAUDE.md）：
+#   ビルド: .\gradlew.bat assembleDebug
+#   テスト: .\gradlew.bat test
+name: CI
+
+# いつ動かすか：どのブランチでも push したとき
+on:
+  push:
+
+jobs:
+  build-and-test:
+    # GitHub が用意する Linux（Ubuntu）のマシンで動かす。
+    # Windows ではないので、gradlew.bat ではなく ./gradlew を使う
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. リポジトリのコードをマシンに取ってくる
+      - name: コードを取得
+        uses: actions/checkout@v5
+
+      # 2. Java を入れる。Gradle は gradle/gradle-daemon-jvm.properties で Java 25 を使うと決めているので、25 にそろえる。
+      #    （入れなくても Gradle が自分で取ってくるが、毎回ダウンロードして遅くなる）
+      - name: Java を準備
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      # 3. Gradle を準備する。ダウンロードしたライブラリを次の実行のために保存（キャッシュ）して、2回目から速くする
+      - name: Gradle を準備
+        uses: gradle/actions/setup-gradle@v5
+
+      # 4. ビルドとテスト。どちらかが失敗すると、GitHub の画面に赤い×が付く
+      - name: ビルドとテスト
+        run: ./gradlew assembleDebug test
