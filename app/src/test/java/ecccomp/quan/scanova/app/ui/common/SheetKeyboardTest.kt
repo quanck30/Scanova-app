@@ -1,12 +1,12 @@
-package ecccomp.quan.scanova.app.ui.login
+package ecccomp.quan.scanova.app.ui.common
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** M-001 入力欄を押したら白いシートを上げる処理（shouldRaiseSheet・sheetScrollY）のテスト */
-class LoginSheetScrollTest {
+/** 入力欄を押したら白いシートを上げる共通の処理（SheetKeyboard.kt の shouldRaiseSheet・sheetScrollY）のテスト */
+class SheetKeyboardTest {
 
     // ===== shouldRaiseSheet =====
 

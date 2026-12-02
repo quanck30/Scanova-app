@@ -16,6 +16,7 @@ import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import ecccomp.quan.scanova.app.R
 import ecccomp.quan.scanova.app.databinding.FragmentLoginBinding
+import ecccomp.quan.scanova.app.ui.common.raiseSheetWhenTyping
 
 /**
  * M-001 ログイン画面。
@@ -36,9 +37,6 @@ class LoginFragment : Fragment() {
     // 画面を回転して Fragment が作り直されても、同じ ViewModel が返ってくる。
     private val viewModel: LoginViewModel by viewModels()
 
-    // ステータスバー（時計・電池の表示）の高さ（px）。keepLogoBelowStatusBar で端末から受け取る
-    private var statusBarHeight = 0
-
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -52,7 +50,12 @@ class LoginFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         keepLogoBelowStatusBar()
-        raiseSheetWhenTyping()
+        // 入力欄を押したら白いシートを画面の上まで上げる（共通の処理：ui/common/SheetKeyboard.kt）
+        raiseSheetWhenTyping(
+            binding.scrollView,
+            binding.sheet,
+            listOf(binding.loginIdInput, binding.passwordInput)
+        )
 
         // observe：LiveData の値が変わるたびに、{ } の中が呼ばれる。
         // 第1引数に viewLifecycleOwner（View の寿命）を渡すと、View が消えたら自動で見るのをやめる。
@@ -111,56 +114,9 @@ class LoginFragment : Fragment() {
         val baseTop = resources.getDimensionPixelSize(R.dimen.space_40)
         ViewCompat.setOnApplyWindowInsetsListener(binding.logoArea) { v, insets ->
             val statusBarTop = insets.getInsets(WindowInsetsCompat.Type.statusBars()).top
-            statusBarHeight = statusBarTop
             v.setPadding(v.paddingLeft, baseTop + statusBarTop, v.paddingRight, v.paddingBottom)
             insets
         }
-    }
-
-    /**
-     * 入力欄を押したら、白いシートを画面の上（ステータスバーのすぐ下）まで上げる。
-     *
-     * 入力欄を押した瞬間に上げようとしても動かない。キーボードが出る前は、中身がちょうど画面の高さ
-     * （fillViewport）で、スクロールできる量が 0 だから。
-     * キーボードが出ると、MainActivity が下にキーボード分の余白を付け、スクロールの範囲（scrollView）が低くなる。
-     * そこで初めてスクロールできるので、「scrollView が低くなったとき」に上げる。
-     */
-    private fun raiseSheetWhenTyping() {
-        // addOnLayoutChangeListener：View の位置や大きさが決まり直すたびに呼ばれる
-        binding.scrollView.addOnLayoutChangeListener { _, _, top, _, bottom, _, oldTop, _, oldBottom ->
-            if (shouldRaiseSheet(oldBottom - oldTop, bottom - top, isTyping())) {
-                // post：今の配置の処理が終わってから実行する。
-                // すぐ動かすと、NestedScrollView が「入力欄が見える最小限の位置」へ自分で動かす処理に上書きされる
-                binding.scrollView.post { scrollSheetToTop() }
-            }
-        }
-
-        // キーボードが出たまま別の欄へ移ったとき（「次へ」でパスワード欄へ など）も、シートを上に保つ。
-        // キーボードがまだ出ていないときに呼ばれても、スクロールできないので何も起きない（害はない）
-        val onFocusChanged = View.OnFocusChangeListener { _, hasFocus ->
-            if (hasFocus) {
-                binding.scrollView.post { scrollSheetToTop() }
-            }
-        }
-        binding.loginIdInput.onFocusChangeListener = onFocusChanged
-        binding.passwordInput.onFocusChangeListener = onFocusChanged
-    }
-
-    private fun isTyping(): Boolean {
-        return binding.loginIdInput.hasFocus() || binding.passwordInput.hasFocus()
-    }
-
-    /**
-     * シートの上端が、ステータスバーのすぐ下に来るまでスクロールする。
-     * ステータスバーの高さ分を残すのは、時計・電池のアイコンが白いため。
-     * シートを画面の一番上まで上げると、白いアイコンが白いシートに重なって見えなくなる。
-     */
-    private fun scrollSheetToTop() {
-        // post で後から呼ばれるので、その間に画面が閉じていたら何もしない
-        if (_binding == null) {
-            return
-        }
-        binding.scrollView.smoothScrollTo(0, sheetScrollY(binding.sheet.top, statusBarHeight))
     }
 
     /**
@@ -192,32 +148,4 @@ class LoginFragment : Fragment() {
         // 見せ方を変えるとカーソルが先頭に戻るので、文字の最後に戻す
         input.setSelection(input.text.length)
     }
-}
-
-/*
- * 以下の2つは、白いシートを上げる処理のうち「計算」の部分。
- * View を使わない普通の関数にしておくと、端末やエミュレーターがなくても JUnit だけでテストできる
- * （CI でも .\gradlew.bat test だけで動く）。
- */
-
-/**
- * シートを上げるかどうか。
- * スクロールの範囲が前より低くなった（＝キーボードが出た）うえで、入力欄に入力中のときだけ上げる。
- * 最初の配置では前の高さが 0 なので、上げない。
- */
-fun shouldRaiseSheet(oldHeight: Int, newHeight: Int, isTyping: Boolean): Boolean {
-    val keyboardOpened = newHeight < oldHeight
-    return keyboardOpened && isTyping
-}
-
-/**
- * シートの上端をステータスバーのすぐ下に置くための、スクロールの位置（px）。
- * スクロールの位置はマイナスにできないので、0 より小さくなるときは 0 にする。
- */
-fun sheetScrollY(sheetTop: Int, statusBarHeight: Int): Int {
-    val y = sheetTop - statusBarHeight
-    if (y < 0) {
-        return 0
-    }
-    return y
 }
