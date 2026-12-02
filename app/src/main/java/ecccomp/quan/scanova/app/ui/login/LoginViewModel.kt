@@ -28,6 +28,14 @@ class LoginViewModel : ViewModel() {
     private val _passwordError = MutableLiveData<Int?>(null)
     val passwordError: LiveData<Int?> = _passwordError
 
+    /*
+     * 「M-012（パスワード設定）へ移ってほしい」という合図。true になったら Fragment が画面を移す。
+     * ViewModel は自分で画面を移さない。画面を移す道具（NavController）は View に結びついていて、
+     * View より長生きする ViewModel が持つと、消えた View をメモリに残してしまうため。
+     */
+    private val _navigateToPassword = MutableLiveData(false)
+    val navigateToPassword: LiveData<Boolean> = _navigateToPassword
+
     /** 「表示／隠す」が押されたとき */
     fun onPasswordToggleClicked() {
         val visibleNow = _isPasswordVisible.value ?: false
@@ -43,7 +51,18 @@ class LoginViewModel : ViewModel() {
         if (errors.hasError) {
             return
         }
-        // 次の変更で、ここから API（A-01 ログイン）を呼ぶ
+        // 仮：API（A-01 ログイン）を作るまで、nextAction=CHANGE_PASSWORD のときと同じ動きにする。
+        // API を作るときは、ここで API を呼び、nextAction を見て行き先を決める形に変える。
+        _navigateToPassword.value = true
+    }
+
+    /**
+     * Fragment が M-012 へ移し終えたときに呼ぶ。合図を false に戻す。
+     * LiveData は最後の値を覚えていて、observe を始めるとすぐその値を渡す。
+     * true のままだと、M-012 から戻ってログイン画面がまた observe を始めたとき、もう一度 M-012 へ移ってしまう。
+     */
+    fun onNavigatedToPassword() {
+        _navigateToPassword.value = false
     }
 
     /**

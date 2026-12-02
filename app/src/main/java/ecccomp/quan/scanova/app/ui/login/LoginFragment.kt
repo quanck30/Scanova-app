@@ -13,6 +13,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
 import ecccomp.quan.scanova.app.R
 import ecccomp.quan.scanova.app.databinding.FragmentLoginBinding
 
@@ -65,6 +66,15 @@ class LoginFragment : Fragment() {
         }
         viewModel.passwordError.observe(viewLifecycleOwner) { errorRes ->
             showFieldError(binding.passwordBox, binding.passwordErrorRow, binding.passwordError, errorRes)
+        }
+
+        // findNavController()：この Fragment を入れている NavHostFragment（activity_main.xml）の
+        // 「画面を移す道具」を取り出す。navigate に nav_graph.xml の action の id を渡すと、その先の画面へ移る。
+        viewModel.navigateToPassword.observe(viewLifecycleOwner) { shouldNavigate ->
+            if (shouldNavigate) {
+                findNavController().navigate(R.id.action_login_to_password)
+                viewModel.onNavigatedToPassword()
+            }
         }
 
         // doAfterTextChanged：欄の文字が変わるたびに { } の中が呼ばれる（core-ktx の便利な関数）

@@ -14,12 +14,19 @@
         android:id="@+id/loginFragment"
         android:name="ecccomp.quan.scanova.app.ui.login.LoginFragment"
         android:label="@string/login_title"
-        tools:layout="@layout/fragment_login" />
+        tools:layout="@layout/fragment_login">
 
-    <!--
-      M-012 パスワード設定。ログイン画面からここへ移る action は、
-      A-01（ログイン）の nextAction を受け取る変更で足す。
-    -->
+        <!--
+          action：この画面から別の画面へ移る「矢印」。Fragment は id を指定して
+          findNavController().navigate(R.id.action_login_to_password) のように使う。
+          M-010（端末登録）・M-002（ホーム）への矢印も、作るときにここへ足す。
+        -->
+        <action
+            android:id="@+id/action_login_to_password"
+            app:destination="@id/passwordFragment" />
+    </fragment>
+
+    <!-- M-012 パスワード設定 -->
     <fragment
         android:id="@+id/passwordFragment"
         android:name="ecccomp.quan.scanova.app.ui.password.PasswordFragment"
