@@ -2,10 +2,11 @@
 <!--
   M-001 ログイン（Figma「M-001 ログイン｜① 通常」）。
   画面設計書 3.5b「手続きの画面」の形：
-    ・上部の緑の帯（固定）
-    ・白いシート（上端の位置は固定。中身だけがスクロールする）
+    ・上部の緑の帯
+    ・白いシート（上端は 300dp）
     ・下のボタンの帯（いつも画面の下に固定）
-  エラーなどで中身が増えても、上部とボタンの位置は変わらない。
+  緑の帯と白いシートは1つのスクロールにまとめる。キーボードが出たときは、
+  画面全体（緑の帯ごと）がスクロールする（2026-12-02 Quân の指示で変更）。
 -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -14,293 +15,300 @@
     android:layout_height="match_parent"
     tools:context=".ui.login.LoginFragment">
 
-    <!-- ===== 上部の緑の帯 ===== -->
-    <!-- FrameLayout は子を重ねて置く入れ物。はみ出した円は帯の外で切り取られる -->
-    <FrameLayout
-        android:id="@+id/header"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/size_login_header"
-        android:background="@color/mobile_brand"
-        app:layout_constraintTop_toTopOf="parent">
-
-        <!-- 飾りの円（大）。alpha は透明度（0.55＝55% の濃さ） -->
-        <View
-            android:layout_width="@dimen/login_circle_large_size"
-            android:layout_height="@dimen/login_circle_large_size"
-            android:layout_marginStart="@dimen/login_circle_large_start"
-            android:layout_marginTop="@dimen/login_circle_large_top"
-            android:alpha="0.55"
-            android:background="@drawable/bg_circle"
-            android:backgroundTint="@color/mobile_brand_mid" />
-
-        <!-- 飾りの円（小） -->
-        <View
-            android:layout_width="@dimen/login_circle_small_size"
-            android:layout_height="@dimen/login_circle_small_size"
-            android:layout_marginStart="@dimen/login_circle_small_start"
-            android:layout_marginTop="@dimen/login_circle_small_top"
-            android:alpha="0.35"
-            android:background="@drawable/bg_circle"
-            android:backgroundTint="@color/mobile_brand_pale" />
-
-        <!--
-          ロゴの入れ物。上の余白（paddingTop）は LoginFragment で
-          「40dp＋ステータスバーの高さ」に変える（ロゴが時計・電池の表示に隠れないように）。
-        -->
-        <FrameLayout
-            android:id="@+id/logoArea"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:paddingTop="@dimen/space_40">
-
-            <FrameLayout
-                android:layout_width="@dimen/size_logo_tile"
-                android:layout_height="@dimen/size_logo_tile"
-                android:layout_gravity="center_horizontal"
-                android:background="@drawable/bg_logo_tile">
-
-                <ImageView
-                    android:layout_width="@dimen/size_logo"
-                    android:layout_height="@dimen/size_logo"
-                    android:layout_gravity="center"
-                    android:contentDescription="@string/login_logo_description"
-                    android:src="@drawable/logo_full" />
-            </FrameLayout>
-        </FrameLayout>
-    </FrameLayout>
-
-    <!-- ===== 白いシート（背景だけ。上端は 300dp に固定、下は画面の下まで） ===== -->
-    <View
-        android:id="@+id/sheet"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_marginTop="@dimen/space_sheet_top"
-        android:background="@drawable/bg_sheet"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
     <!--
-      シートの中身。シートと同じ上端から、下のボタンの帯の上までをスクロールできる範囲にする。
+      ===== スクロールする範囲：画面の上から、下のボタンの帯の上まで =====
+      緑の帯と白いシートを、まとめて1つの NestedScrollView に入れる。
+      こうすると、キーボードが出て見える高さが減ったとき、シートの中だけでなく
+      画面全体（緑の帯ごと）が上へスクロールし、入力欄を広く見られる。
+
+      fillViewport="true"：中身が画面より短いときは、中身を画面の高さまで伸ばす。
+      これがないと、白いシートが中身の高さで止まり、シートの下に背景が見えてしまう。
       高さ 0dp ＋ 上下の制約で「制約の間いっぱい」の意味になる（ConstraintLayout の書き方）。
     -->
     <androidx.core.widget.NestedScrollView
         android:id="@+id/scrollView"
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:fillViewport="true"
         app:layout_constraintBottom_toTopOf="@id/bottomBar"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@id/sheet">
+        app:layout_constraintTop_toTopOf="parent">
 
-        <LinearLayout
+        <!-- FrameLayout は子を重ねて置く入れ物。後に書いた白いシートが、緑の帯の下の端に重なる -->
+        <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="@dimen/space_24">
+            android:layout_height="match_parent">
 
-            <!-- accessibilityHeading：読み上げ機能に「見出し」と伝える（Android 9 以上で効く。8 では無視されるだけ） -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:accessibilityHeading="true"
-                android:text="@string/login_title"
-                android:textAppearance="@style/TextAppearance.Scanova.Title"
-                tools:targetApi="28" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_4"
-                android:text="@string/login_subtitle"
-                android:textAppearance="@style/TextAppearance.Scanova.Caption" />
-
-            <!-- ＝＝ ログインID ＝＝ -->
-            <!-- labelFor：読み上げ機能に「この文字はこの入力欄の名前」と伝える（U4） -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_20"
-                android:labelFor="@id/loginIdInput"
-                android:text="@string/login_id_label"
-                android:textAppearance="@style/TextAppearance.Scanova.Label" />
-
-            <!-- 入力欄の箱。エラーのときは LoginFragment が背景を赤い枠のものに替える -->
-            <LinearLayout
-                android:id="@+id/loginIdBox"
+            <!-- ===== 上部の緑の帯 ===== -->
+            <!-- はみ出した円は帯の外で切り取られる -->
+            <FrameLayout
+                android:id="@+id/header"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/size_field"
-                android:layout_marginTop="@dimen/space_8"
-                android:background="@drawable/bg_text_field"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingStart="@dimen/space_16"
-                android:paddingEnd="@dimen/space_4">
+                android:layout_height="@dimen/size_login_header"
+                android:background="@color/mobile_brand">
+
+                <!-- 飾りの円（大）。alpha は透明度（0.55＝55% の濃さ） -->
+                <View
+                    android:layout_width="@dimen/login_circle_large_size"
+                    android:layout_height="@dimen/login_circle_large_size"
+                    android:layout_marginStart="@dimen/login_circle_large_start"
+                    android:layout_marginTop="@dimen/login_circle_large_top"
+                    android:alpha="0.55"
+                    android:background="@drawable/bg_circle"
+                    android:backgroundTint="@color/mobile_brand_mid" />
+
+                <!-- 飾りの円（小） -->
+                <View
+                    android:layout_width="@dimen/login_circle_small_size"
+                    android:layout_height="@dimen/login_circle_small_size"
+                    android:layout_marginStart="@dimen/login_circle_small_start"
+                    android:layout_marginTop="@dimen/login_circle_small_top"
+                    android:alpha="0.35"
+                    android:background="@drawable/bg_circle"
+                    android:backgroundTint="@color/mobile_brand_pale" />
 
                 <!--
-                  inputType="number"：数字のキーボードを出す（6.1 P1）。
-                  autofillHints：パスワード管理アプリが「ここはユーザー名」と分かるようにする（U7）。
+                  ロゴの入れ物。上の余白（paddingTop）は LoginFragment で
+                  「40dp＋ステータスバーの高さ」に変える（ロゴが時計・電池の表示に隠れないように）。
                 -->
-                <EditText
-                    android:id="@+id/loginIdInput"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:autofillHints="username"
-                    android:background="@null"
-                    android:hint="@string/login_id_placeholder"
-                    android:imeOptions="actionNext"
-                    android:inputType="number"
-                    android:maxLines="1"
-                    android:textAppearance="@style/TextAppearance.Scanova.Body"
-                    android:textColorHint="@color/mobile_text_sub" />
-            </LinearLayout>
-
-            <!-- 未入力のエラー（最初は隠す：visibility="gone" は場所も取らない） -->
-            <LinearLayout
-                android:id="@+id/loginIdErrorRow"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_8"
-                android:orientation="horizontal"
-                android:visibility="gone"
-                tools:visibility="visible">
-
-                <ImageView
-                    android:layout_width="@dimen/size_icon_error"
-                    android:layout_height="@dimen/size_icon_error"
-                    android:importantForAccessibility="no"
-                    android:src="@drawable/ic_error" />
-
-                <!-- accessibilityLiveRegion：文字が変わったら読み上げ機能が自動で読む（U6） -->
-                <TextView
-                    android:id="@+id/loginIdError"
-                    android:layout_width="0dp"
+                <FrameLayout
+                    android:id="@+id/logoArea"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/space_4"
-                    android:layout_weight="1"
-                    android:accessibilityLiveRegion="polite"
-                    android:textAppearance="@style/TextAppearance.Scanova.Caption"
-                    android:textColor="@color/color_error"
-                    tools:text="ログインIDを入力してください" />
-            </LinearLayout>
+                    android:paddingTop="@dimen/space_40">
 
-            <!-- ＝＝ パスワード ＝＝ -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_20"
-                android:labelFor="@id/passwordInput"
-                android:text="@string/login_password_label"
-                android:textAppearance="@style/TextAppearance.Scanova.Label" />
+                    <FrameLayout
+                        android:layout_width="@dimen/size_logo_tile"
+                        android:layout_height="@dimen/size_logo_tile"
+                        android:layout_gravity="center_horizontal"
+                        android:background="@drawable/bg_logo_tile">
 
+                        <ImageView
+                            android:layout_width="@dimen/size_logo"
+                            android:layout_height="@dimen/size_logo"
+                            android:layout_gravity="center"
+                            android:contentDescription="@string/login_logo_description"
+                            android:src="@drawable/logo_full" />
+                    </FrameLayout>
+                </FrameLayout>
+            </FrameLayout>
+
+            <!--
+              ===== 白いシート（上端は 300dp。高さ match_parent で、下のボタンの帯の上まで伸ばす） =====
+              中身が長いときは、シートも中身に合わせて長くなり、全体がスクロールする。
+            -->
             <LinearLayout
-                android:id="@+id/passwordBox"
+                android:id="@+id/sheet"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/size_field"
-                android:layout_marginTop="@dimen/space_8"
-                android:background="@drawable/bg_text_field"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingStart="@dimen/space_16"
-                android:paddingEnd="@dimen/space_4">
+                android:layout_height="match_parent"
+                android:layout_marginTop="@dimen/space_sheet_top"
+                android:background="@drawable/bg_sheet"
+                android:orientation="vertical"
+                android:padding="@dimen/space_24">
 
-                <!-- 貼り付け・自動入力は止めない（U7）。そのための特別な設定はしない -->
-                <EditText
-                    android:id="@+id/passwordInput"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:autofillHints="password"
-                    android:background="@null"
-                    android:hint="@string/login_password_placeholder"
-                    android:imeOptions="actionDone"
-                    android:inputType="textPassword"
-                    android:maxLines="1"
-                    android:textAppearance="@style/TextAppearance.Scanova.Body"
-                    android:textColorHint="@color/mobile_text_sub" />
-
-                <!-- 「表示／隠す」ボタン。押せる大きさは 48dp（U3） -->
+                <!-- accessibilityHeading：読み上げ機能に「見出し」と伝える（Android 9 以上で効く。8 では無視されるだけ） -->
                 <TextView
-                    android:id="@+id/passwordToggle"
-                    android:layout_width="@dimen/size_touch"
-                    android:layout_height="@dimen/size_touch"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center"
-                    android:text="@string/password_show"
-                    android:textAppearance="@style/TextAppearance.Scanova.Label"
-                    android:textColor="@color/mobile_brand" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/passwordErrorRow"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_8"
-                android:orientation="horizontal"
-                android:visibility="gone"
-                tools:visibility="visible">
-
-                <ImageView
-                    android:layout_width="@dimen/size_icon_error"
-                    android:layout_height="@dimen/size_icon_error"
-                    android:importantForAccessibility="no"
-                    android:src="@drawable/ic_error" />
-
-                <TextView
-                    android:id="@+id/passwordError"
-                    android:layout_width="0dp"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/space_4"
-                    android:layout_weight="1"
-                    android:accessibilityLiveRegion="polite"
-                    android:textAppearance="@style/TextAppearance.Scanova.Caption"
-                    android:textColor="@color/color_error"
-                    tools:text="パスワードを入力してください" />
-            </LinearLayout>
+                    android:accessibilityHeading="true"
+                    android:text="@string/login_title"
+                    android:textAppearance="@style/TextAppearance.Scanova.Title"
+                    tools:targetApi="28" />
 
-            <!-- ＝＝ 先生への連絡案内（m/TeacherNote。常に出す：6.1 P3） ＝＝ -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_20"
-                android:background="@drawable/bg_teacher_note"
-                android:orientation="horizontal"
-                android:padding="@dimen/space_16">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_4"
+                    android:text="@string/login_subtitle"
+                    android:textAppearance="@style/TextAppearance.Scanova.Caption" />
 
-                <ImageView
-                    android:layout_width="@dimen/size_icon_note"
-                    android:layout_height="@dimen/size_icon_note"
-                    android:importantForAccessibility="no"
-                    android:src="@drawable/ic_info" />
+                <!-- ＝＝ ログインID ＝＝ -->
+                <!-- labelFor：読み上げ機能に「この文字はこの入力欄の名前」と伝える（U4） -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_20"
+                    android:labelFor="@id/loginIdInput"
+                    android:text="@string/login_id_label"
+                    android:textAppearance="@style/TextAppearance.Scanova.Label" />
+
+                <!-- 入力欄の箱。エラーのときは LoginFragment が背景を赤い枠のものに替える -->
+                <LinearLayout
+                    android:id="@+id/loginIdBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/size_field"
+                    android:layout_marginTop="@dimen/space_8"
+                    android:background="@drawable/bg_text_field"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="@dimen/space_16"
+                    android:paddingEnd="@dimen/space_4">
+
+                    <!--
+                      inputType="number"：数字のキーボードを出す（6.1 P1）。
+                      autofillHints：パスワード管理アプリが「ここはユーザー名」と分かるようにする（U7）。
+                    -->
+                    <EditText
+                        android:id="@+id/loginIdInput"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:autofillHints="username"
+                        android:background="@null"
+                        android:hint="@string/login_id_placeholder"
+                        android:imeOptions="actionNext"
+                        android:inputType="number"
+                        android:maxLines="1"
+                        android:textAppearance="@style/TextAppearance.Scanova.Body"
+                        android:textColorHint="@color/mobile_text_sub" />
+                </LinearLayout>
+
+                <!-- 未入力のエラー（最初は隠す：visibility="gone" は場所も取らない） -->
+                <LinearLayout
+                    android:id="@+id/loginIdErrorRow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_8"
+                    android:orientation="horizontal"
+                    android:visibility="gone"
+                    tools:visibility="visible">
+
+                    <ImageView
+                        android:layout_width="@dimen/size_icon_error"
+                        android:layout_height="@dimen/size_icon_error"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_error" />
+
+                    <!-- accessibilityLiveRegion：文字が変わったら読み上げ機能が自動で読む（U6） -->
+                    <TextView
+                        android:id="@+id/loginIdError"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_4"
+                        android:layout_weight="1"
+                        android:accessibilityLiveRegion="polite"
+                        android:textAppearance="@style/TextAppearance.Scanova.Caption"
+                        android:textColor="@color/color_error"
+                        tools:text="ログインIDを入力してください" />
+                </LinearLayout>
+
+                <!-- ＝＝ パスワード ＝＝ -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_20"
+                    android:labelFor="@id/passwordInput"
+                    android:text="@string/login_password_label"
+                    android:textAppearance="@style/TextAppearance.Scanova.Label" />
 
                 <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/space_12"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
+                    android:id="@+id/passwordBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/size_field"
+                    android:layout_marginTop="@dimen/space_8"
+                    android:background="@drawable/bg_text_field"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="@dimen/space_16"
+                    android:paddingEnd="@dimen/space_4">
 
+                    <!-- 貼り付け・自動入力は止めない（U7）。そのための特別な設定はしない -->
+                    <EditText
+                        android:id="@+id/passwordInput"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:autofillHints="password"
+                        android:background="@null"
+                        android:hint="@string/login_password_placeholder"
+                        android:imeOptions="actionDone"
+                        android:inputType="textPassword"
+                        android:maxLines="1"
+                        android:textAppearance="@style/TextAppearance.Scanova.Body"
+                        android:textColorHint="@color/mobile_text_sub" />
+
+                    <!-- 「表示／隠す」ボタン。押せる大きさは 48dp（U3） -->
                     <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/teacher_note_title"
+                        android:id="@+id/passwordToggle"
+                        android:layout_width="@dimen/size_touch"
+                        android:layout_height="@dimen/size_touch"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:text="@string/password_show"
                         android:textAppearance="@style/TextAppearance.Scanova.Label"
-                        android:textColor="@color/mobile_brand_ink" />
+                        android:textColor="@color/mobile_brand" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/passwordErrorRow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_8"
+                    android:orientation="horizontal"
+                    android:visibility="gone"
+                    tools:visibility="visible">
+
+                    <ImageView
+                        android:layout_width="@dimen/size_icon_error"
+                        android:layout_height="@dimen/size_icon_error"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_error" />
 
                     <TextView
-                        android:layout_width="match_parent"
+                        android:id="@+id/passwordError"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/space_4"
-                        android:text="@string/teacher_note_body"
+                        android:layout_marginStart="@dimen/space_4"
+                        android:layout_weight="1"
+                        android:accessibilityLiveRegion="polite"
                         android:textAppearance="@style/TextAppearance.Scanova.Caption"
-                        android:textColor="@color/mobile_brand_ink" />
+                        android:textColor="@color/color_error"
+                        tools:text="パスワードを入力してください" />
+                </LinearLayout>
+
+                <!-- ＝＝ 先生への連絡案内（m/TeacherNote。常に出す：6.1 P3） ＝＝ -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_20"
+                    android:background="@drawable/bg_teacher_note"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/space_16">
+
+                    <ImageView
+                        android:layout_width="@dimen/size_icon_note"
+                        android:layout_height="@dimen/size_icon_note"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_info" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_12"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/teacher_note_title"
+                            android:textAppearance="@style/TextAppearance.Scanova.Label"
+                            android:textColor="@color/mobile_brand_ink" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_4"
+                            android:text="@string/teacher_note_body"
+                            android:textAppearance="@style/TextAppearance.Scanova.Caption"
+                            android:textColor="@color/mobile_brand_ink" />
+                    </LinearLayout>
                 </LinearLayout>
             </LinearLayout>
-        </LinearLayout>
+        </FrameLayout>
     </androidx.core.widget.NestedScrollView>
 
     <!-- ===== 下のボタンの帯（いつも画面の下に固定） ===== -->
