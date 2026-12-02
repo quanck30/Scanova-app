@@ -16,4 +16,14 @@
         android:label="@string/login_title"
         tools:layout="@layout/fragment_login" />
 
+    <!--
+      M-012 パスワード設定。ログイン画面からここへ移る action は、
+      A-01（ログイン）の nextAction を受け取る変更で足す。
+    -->
+    <fragment
+        android:id="@+id/passwordFragment"
+        android:name="ecccomp.quan.scanova.app.ui.password.PasswordFragment"
+        android:label="@string/password_setup_title"
+        tools:layout="@layout/fragment_password" />
+
 </navigation>

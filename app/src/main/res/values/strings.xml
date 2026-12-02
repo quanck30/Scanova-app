@@ -21,4 +21,18 @@
     <!-- 未入力のエラー（M-001 ②。画面で判定するので、文はアプリが持つ） -->
     <string name="login_id_required">ログインIDを入力してください</string>
     <string name="login_password_required">パスワードを入力してください</string>
+
+    <!-- M-012 パスワード初期設定・変更 -->
+    <string name="password_setup_title">パスワードの設定</string>
+    <string name="password_setup_intro">はじめてのログインです。配られた仮パスワードから、自分のパスワードに変えてください。</string>
+    <string name="password_new_label">新しいパスワード</string>
+    <string name="password_new_placeholder">新しいパスワード</string>
+    <!-- 条件（6.2 P1）。上の2つは入力中にチェックする。3つ目はサーバーで確かめるので文で案内だけする -->
+    <string name="password_rule_length">8〜64文字</string>
+    <string name="password_rule_letters_digits">英字と数字を両方含む</string>
+    <string name="password_rule_not_same">ログインIDや今のパスワードと同じものは使えません。</string>
+    <string name="password_confirm_label">新しいパスワード（確認）</string>
+    <string name="password_confirm_placeholder">もう一度入力</string>
+    <string name="password_setup_button">設定する</string>
+    <string name="password_back_to_login">ログイン画面に戻る</string>
 </resources>

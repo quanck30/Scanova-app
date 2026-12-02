@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 上部の右に置く大きなアイコンのタイル（3.5b「手続きの画面」の右の大きなアイコン） -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/mobile_brand_tint" />
+    <corners android:radius="@dimen/radius_24" />
+</shape>
