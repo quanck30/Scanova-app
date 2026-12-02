@@ -44,6 +44,8 @@
     <dimen name="line_caption">20sp</dimen>
     <dimen name="text_button">16sp</dimen>
     <dimen name="line_button">24sp</dimen>
+    <dimen name="text_card_title">20sp</dimen>
+    <dimen name="line_card_title">28sp</dimen>
 
     <!-- ここから下は Figma の部品・画面に直接書かれている値（変数になっていないもの） -->
     <!-- 先生への連絡案内（m/TeacherNote）の角 -->
@@ -96,4 +98,24 @@
     <dimen name="size_password_header">252dp</dimen>
     <dimen name="space_password_sheet_top">212dp</dimen>
     <dimen name="password_circle_small_top">92dp</dimen>
+
+    <dimen name="radius_28">28dp</dimen>
+    <dimen name="size_icon_24">24dp</dimen>
+    <dimen name="size_icon_32">32dp</dimen>
+    <dimen name="size_icon_56">56dp</dimen>
+
+    <!--
+      M-010 端末登録：上部の帯の高さと、白いシートの上端の位置（3.5b：全状態で y=280）。
+      大きい飾りの円はログイン画面と同じ。小さい円だけ位置が違う。
+    -->
+    <dimen name="size_device_header">320dp</dimen>
+    <dimen name="space_device_sheet_top">280dp</dimen>
+    <dimen name="device_circle_small_top">160dp</dimen>
+    <!-- M-010 の上部の右の大きなアイコン（M-012 より大きい）。考え方は hero_* と同じ -->
+    <dimen name="device_hero_tile_size">92dp</dimen>
+    <dimen name="device_hero_tile_end">36dp</dimen>
+    <dimen name="device_hero_tile_top">88dp</dimen>
+    <dimen name="device_hero_badge_size">40dp</dimen>
+    <dimen name="device_hero_badge_end">28dp</dimen>
+    <dimen name="device_hero_badge_top">168dp</dimen>
 </resources>

@@ -45,6 +45,22 @@
             app:destination="@id/loginFragment"
             app:popUpTo="@id/loginFragment"
             app:popUpToInclusive="true" />
+
+    </fragment>
+
+    <!-- M-010 端末登録 -->
+    <fragment
+        android:id="@+id/deviceRegisterFragment"
+        android:name="ecccomp.quan.scanova.app.ui.device.DeviceRegisterFragment"
+        android:label="@string/device_register_title"
+        tools:layout="@layout/fragment_device_register">
+
+        <!-- 「ログアウト」の矢印。履歴の消し方は action_password_to_login と同じ -->
+        <action
+            android:id="@+id/action_device_to_login"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
     </fragment>
 
 </navigation>

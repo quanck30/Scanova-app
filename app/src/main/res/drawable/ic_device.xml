@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Figma の icon/device（スマートフォン）。
+  使う場所で色が違う（上部のタイルでは緑、「この端末」のカードでは濃いオレンジ）ので、
+  ImageView 側の app:tint で色を付ける（tint：絵の色を指定の色に塗り替える）。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <path
+        android:fillColor="@color/mobile_brand"
+        android:pathData="M22.6667 1.34667L9.33333 1.33333C8.62609 1.33333 7.94781 1.61428 7.44771 2.11438C6.94762 2.61448 6.66667 3.29276 6.66667 4V28C6.66667 28.7072 6.94762 29.3855 7.44771 29.8856C7.94781 30.3857 8.62609 30.6667 9.33333 30.6667H22.6667C23.3739 30.6667 24.0522 30.3857 24.5523 29.8856C25.0524 29.3855 25.3333 28.7072 25.3333 28V4C25.3298 3.29507 25.0473 2.62021 24.5476 2.123C24.0479 1.62578 23.3716 1.34666 22.6667 1.34667ZM22.6667 25.3333H9.33333V6.66667H22.6667V25.3333Z" />
+</vector>

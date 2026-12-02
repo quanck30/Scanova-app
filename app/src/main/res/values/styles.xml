@@ -40,6 +40,14 @@
         <item name="android:textColor">@color/mobile_text_sub</item>
     </style>
 
+    <!-- カードの中の大きな文字（例：M-010「この端末」の機種名）。Figma の Mobile/CardTitle -->
+    <style name="TextAppearance.Scanova.CardTitle" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textSize">@dimen/text_card_title</item>
+        <item name="lineHeight">@dimen/line_card_title</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/mobile_text</item>
+    </style>
+
     <!-- ボタンの文字 -->
     <style name="TextAppearance.Scanova.Button" parent="TextAppearance.Material3.LabelLarge">
         <item name="android:textSize">@dimen/text_button</item>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- M-010 の上部の右の大きなアイコンのタイル（M-012 のタイルより大きく、角も大きい） -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/mobile_brand_tint" />
+    <corners android:radius="@dimen/radius_28" />
+</shape>

@@ -35,4 +35,14 @@
     <string name="password_confirm_placeholder">もう一度入力</string>
     <string name="password_setup_button">設定する</string>
     <string name="password_back_to_login">ログイン画面に戻る</string>
+
+    <!-- M-010 端末登録（6.3 P2：初回と端末変更後で同じ文にする） -->
+    <string name="device_register_title">端末の登録</string>
+    <string name="device_this_device">この端末</string>
+    <string name="device_register_intro">この端末を、出席登録に使う端末として登録します。</string>
+    <string name="device_rule_qr_only">QRでの出席登録は、登録した端末でしかできません。</string>
+    <string name="device_rule_one_per_student">登録できる端末は1人1台です。</string>
+    <string name="device_rule_change_by_teacher">あとで端末を変えるときは、担当の先生に手続きしてもらいます。</string>
+    <string name="device_register_button">この端末を登録する</string>
+    <string name="device_logout">ログアウト</string>
 </resources>
