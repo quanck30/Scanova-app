@@ -15,6 +15,7 @@ import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import ecccomp.quan.scanova.app.R
 import ecccomp.quan.scanova.app.databinding.FragmentPasswordBinding
+import ecccomp.quan.scanova.app.ui.common.raiseSheetWhenTyping
 
 /**
  * M-012 パスワード設定画面（いまは ① 初期設定の通常の状態だけ）。
@@ -41,6 +42,13 @@ class PasswordFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         keepTitleBelowStatusBar()
+        // 入力欄を押したら白いシートを画面の上まで上げる（共通の処理：ui/common/SheetKeyboard.kt）。
+        // 通常変更（⑤）の「現在のパスワード」欄を作ったら、このリストに足す
+        raiseSheetWhenTyping(
+            binding.scrollView,
+            binding.sheet,
+            listOf(binding.newPasswordInput, binding.confirmPasswordInput)
+        )
 
         viewModel.isNewPasswordVisible.observe(viewLifecycleOwner) { visible ->
             showPassword(binding.newPasswordInput, binding.newPasswordToggle, visible)
