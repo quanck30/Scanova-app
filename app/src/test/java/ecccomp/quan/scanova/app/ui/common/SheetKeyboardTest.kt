@@ -37,19 +37,34 @@ class SheetKeyboardTest {
     }
 
     // ===== sheetScrollY =====
+    // focusedBottom = 入力欄の下端、visibleHeight = 見えている範囲の高さ
 
     @Test
     fun シートの上端からステータスバーの高さを引いた位置まで上げる() {
-        assertEquals(750, sheetScrollY(sheetTop = 840, statusBarHeight = 90))
+        // 入力欄は上げた後も見える（1500 - 1000 = 500 は 750 より小さい）
+        assertEquals(750, sheetScrollY(sheetTop = 840, statusBarHeight = 90, focusedBottom = 1500, visibleHeight = 1000))
     }
 
     @Test
     fun ステータスバーがなければシートの上端そのもの() {
-        assertEquals(840, sheetScrollY(sheetTop = 840, statusBarHeight = 0))
+        assertEquals(840, sheetScrollY(sheetTop = 840, statusBarHeight = 0, focusedBottom = 1500, visibleHeight = 1000))
     }
 
     @Test
     fun マイナスになるときは0() {
-        assertEquals(0, sheetScrollY(sheetTop = 50, statusBarHeight = 90))
+        // シートを上げる位置も、入力欄が見える位置も、どちらもマイナス
+        assertEquals(0, sheetScrollY(sheetTop = 50, statusBarHeight = 90, focusedBottom = 300, visibleHeight = 1000))
+    }
+
+    @Test
+    fun シートを上げても入力欄が隠れるときは入力欄が見えるところまで下げる() {
+        // シートを上げる位置は 750。そこでは入力欄（下端 2200）が見えないので、2200 - 1000 = 1200 まで
+        assertEquals(1200, sheetScrollY(sheetTop = 840, statusBarHeight = 90, focusedBottom = 2200, visibleHeight = 1000))
+    }
+
+    @Test
+    fun 入力欄の下端がちょうど見える範囲の下端なら上げる位置のまま() {
+        // 1750 - 1000 = 750 で、シートを上げる位置と同じ
+        assertEquals(750, sheetScrollY(sheetTop = 840, statusBarHeight = 90, focusedBottom = 1750, visibleHeight = 1000))
     }
 }
