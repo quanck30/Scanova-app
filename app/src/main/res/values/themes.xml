@@ -1,9 +1,54 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.Scanova" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<resources>
+    <!--
+      アプリ全体のテーマ。Material の部品（ボタン・カード・シートなど）は、ここで決めた
+      「役割ごとの色」（colorPrimary など）と「角の丸み」を自動で使う。
+      そのため各画面で色を指定しなくても、デザインの色に揃う。
+      ダークモードは使わない（画面設計書 3）ので、DayNight ではなく Light を親にする。
+    -->
+    <style name="Base.Theme.Scanova" parent="Theme.Material3.Light.NoActionBar">
+        <!-- 主ボタン・上部の帯など、一番目立つ色 -->
+        <item name="colorPrimary">@color/mobile_brand</item>
+        <item name="colorOnPrimary">@color/mobile_white</item>
+        <!-- 今のタブ・選んだ日など、強調の色 -->
+        <item name="colorSecondary">@color/mobile_accent</item>
+        <item name="colorOnSecondary">@color/mobile_white</item>
+        <!-- 画面の地 -->
+        <item name="android:colorBackground">@color/mobile_bg_warm</item>
+        <item name="colorOnBackground">@color/mobile_text</item>
+        <!-- 白いシート・下から出るシートの面 -->
+        <item name="colorSurface">@color/mobile_white</item>
+        <item name="colorOnSurface">@color/mobile_text</item>
+        <!-- 補足の文字 -->
+        <item name="colorOnSurfaceVariant">@color/mobile_text_sub</item>
+        <!-- 区切り線 -->
+        <item name="colorOutlineVariant">@color/mobile_line</item>
+        <!-- エラー -->
+        <item name="colorError">@color/color_error</item>
+
+        <!--
+          Material3 の部品は「角の大きさの段階」を見て丸みを決める。
+          Medium はカード、ExtraLarge は下から出るシートが使う。
+        -->
+        <item name="shapeAppearanceCornerMedium">@style/ShapeAppearance.Scanova.Corner16</item>
+        <item name="shapeAppearanceCornerLarge">@style/ShapeAppearance.Scanova.Corner24</item>
+        <item name="shapeAppearanceCornerExtraLarge">@style/ShapeAppearance.Scanova.Corner32</item>
     </style>
 
     <style name="Theme.Scanova" parent="Base.Theme.Scanova" />
+
+    <!-- 角の丸みの形（cornerFamily=rounded は「丸い角」の意味） -->
+    <style name="ShapeAppearance.Scanova.Corner16" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/radius_16</item>
+    </style>
+
+    <style name="ShapeAppearance.Scanova.Corner24" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/radius_24</item>
+    </style>
+
+    <style name="ShapeAppearance.Scanova.Corner32" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/radius_32</item>
+    </style>
 </resources>

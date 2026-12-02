@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  画面遷移の地図。画面（Fragment）とその間の移動（action）をここに書く。
+  app:startDestination：アプリを開いたときに最初に出す画面。
+-->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/loginFragment">
+
+    <!-- M-001 ログイン -->
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="ecccomp.quan.scanova.app.ui.login.LoginFragment"
+        android:label="@string/login_title"
+        tools:layout="@layout/fragment_login">
+
+        <!--
+          action：この画面から別の画面へ移る「矢印」。Fragment は id を指定して
+          findNavController().navigate(R.id.action_login_to_password) のように使う。
+          M-010（端末登録）・M-002（ホーム）への矢印も、作るときにここへ足す。
+        -->
+        <action
+            android:id="@+id/action_login_to_password"
+            app:destination="@id/passwordFragment" />
+    </fragment>
+
+    <!-- M-012 パスワード設定 -->
+    <fragment
+        android:id="@+id/passwordFragment"
+        android:name="ecccomp.quan.scanova.app.ui.password.PasswordFragment"
+        android:label="@string/password_setup_title"
+        tools:layout="@layout/fragment_password">
+
+        <!--
+          「ログイン画面に戻る」の矢印。
+          popUpTo＋popUpToInclusive="true"：戻る前に、履歴（back stack）からログイン画面までを全部消す。
+          消さないと履歴が「ログイン → M-012 → ログイン」と積み重なり、
+          戻ったログイン画面で端末の「戻る」を押すと、また M-012 が出てしまう。
+          ログイン画面は新しく作り直されるので、入力欄も空に戻る（ログアウトした後と同じ見た目）。
+        -->
+        <action
+            android:id="@+id/action_password_to_login"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+</navigation>

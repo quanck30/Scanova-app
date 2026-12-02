@@ -1,5 +1,53 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  色の定義。正本は Figma「Scanova 画面設計」の変数コレクション Scanova/Color。
+  名前は変数名の「/」と「-」を「_」に変えたもの（例：mobile/brand-tint → mobile_brand_tint）。
+  Android のリソース名には「-」が使えないため。
+  レイアウトやコードに色を直接書かず、必ずここ（またはテーマ）から使う（画面設計書 U9）。
+-->
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <!-- モバイルの基本色（画面設計書 3.5） -->
+    <color name="mobile_brand">#0F6E56</color>
+    <color name="mobile_brand_mid">#1D9E75</color>
+    <color name="mobile_brand_pale">#5DCAA5</color>
+    <color name="mobile_brand_tint">#E1F5EE</color>
+    <color name="mobile_brand_ink">#085041</color>
+    <color name="mobile_accent">#C2481F</color>
+    <color name="mobile_accent_soft">#F0997B</color>
+    <color name="mobile_accent_tint">#FAECE7</color>
+    <color name="mobile_accent_ink">#712B13</color>
+    <color name="mobile_bg_warm">#F4F3EE</color>
+    <color name="mobile_card">#F6F5F1</color>
+    <color name="mobile_line">#E8E6DF</color>
+    <color name="mobile_text">#1F1F1D</color>
+    <color name="mobile_text_sub">#5F5E5A</color>
+    <color name="mobile_white">#FFFFFF</color>
+
+    <!-- 共通の色（Figma の color/*）。モバイルの色に同じ用途のものがないときだけ使う -->
+    <!-- エラーの枠線・文字 -->
+    <color name="color_error">#B3261E</color>
+    <!-- エラーのバナーの背景 -->
+    <color name="color_error_bg">#FCEEEE</color>
+    <!-- 入力欄の枠線（通常の状態） -->
+    <color name="color_border">#8A8A8A</color>
+
+    <!--
+      出席状態の色（画面設計書 3.1）。fg＝文字、bg＝背景（一覧用）、solid＝濃い背景（白文字用）。
+      状態は色だけで示さず、必ず API の statusLabel の文字と一緒に出す（U1）。
+    -->
+    <color name="status_unregistered_fg">#424242</color>
+    <color name="status_unregistered_bg">#EEEEEE</color>
+    <color name="status_unregistered_solid">#616161</color>
+    <color name="status_present_fg">#1B5E20</color>
+    <color name="status_present_bg">#E8F5E9</color>
+    <color name="status_present_solid">#2E7D32</color>
+    <color name="status_late_fg">#8A4B00</color>
+    <color name="status_late_bg">#FFF3E0</color>
+    <color name="status_late_solid">#B45309</color>
+    <color name="status_absent_fg">#B71C1C</color>
+    <color name="status_absent_bg">#FFEBEE</color>
+    <color name="status_absent_solid">#C62828</color>
+    <color name="status_excused_fg">#4527A0</color>
+    <color name="status_excused_bg">#EDE7F6</color>
+    <color name="status_excused_solid">#5E35B1</color>
 </resources>

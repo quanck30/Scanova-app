@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  下のボタンの帯：白い面の上の辺にだけ線を引く。
+  layer-list は絵を重ねる仕組み。1枚目（線の色）の上に、2枚目（白）を上だけ 1dp ずらして重ねると、
+  上の 1dp だけ線の色が見える。
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/mobile_line" />
+        </shape>
+    </item>
+    <item android:top="1dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/mobile_white" />
+        </shape>
+    </item>
+</layer-list>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma の icon/check（丸の中のチェック）。上部の小さなバッジの中に使う -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="20"
+    android:viewportHeight="20">
+    <path
+        android:fillColor="@color/mobile_accent_ink"
+        android:pathData="M10 1.66667C7.78986 1.66667 5.67025 2.54464 4.10744 4.10744C2.54464 5.67025 1.66667 7.78986 1.66667 10C1.66667 12.2101 2.54464 14.3298 4.10744 15.8926C5.67025 17.4554 7.78986 18.3333 10 18.3333C12.2101 18.3333 14.3298 17.4554 15.8926 15.8926C17.4554 14.3298 18.3333 12.2101 18.3333 10C18.3333 7.78986 17.4554 5.67025 15.8926 4.10744C14.3298 2.54464 12.2101 1.66667 10 1.66667ZM8.33333 14.1667L4.16667 10L5.34167 8.825L8.33333 11.8083L14.6583 5.48333L15.8333 6.66667L8.33333 14.1667Z" />
+</vector>

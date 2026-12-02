@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  文字のスタイル（Figma のテキストスタイル Mobile/Title など）。
+  TextView では android:textAppearance="@style/TextAppearance.Scanova.Body" のように使う。
+
+  まだ書体（Rounded Mplus 1c）を入れていないので、端末の標準の書体で表示される。
+  Figma の ExtraBold・Medium は、いまは bold で代わりにしている。書体を入れるときに見直す。
+
+  画面設計書 3.3 の App/Title 24sp・App/Body 16sp とは数字が違うが、
+  画面の絵の正本の Figma（と 3.6 の例）に合わせて 22sp・15sp にしている。
+-->
+<resources>
+    <!-- 画面タイトル（例：「ログイン」） -->
+    <style name="TextAppearance.Scanova.Title" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textSize">@dimen/text_title</item>
+        <item name="lineHeight">@dimen/line_title</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/mobile_text</item>
+    </style>
+
+    <!-- 本文・入力した文字 -->
+    <style name="TextAppearance.Scanova.Body" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textSize">@dimen/text_body</item>
+        <item name="lineHeight">@dimen/line_body</item>
+        <item name="android:textColor">@color/mobile_text</item>
+    </style>
+
+    <!-- 入力欄の項目名など -->
+    <style name="TextAppearance.Scanova.Label" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textSize">@dimen/text_label</item>
+        <item name="lineHeight">@dimen/line_label</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/mobile_text</item>
+    </style>
+
+    <!-- 補足の文字（最小の大きさ） -->
+    <style name="TextAppearance.Scanova.Caption" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textSize">@dimen/text_caption</item>
+        <item name="lineHeight">@dimen/line_caption</item>
+        <item name="android:textColor">@color/mobile_text_sub</item>
+    </style>
+
+    <!-- ボタンの文字 -->
+    <style name="TextAppearance.Scanova.Button" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:textSize">@dimen/text_button</item>
+        <item name="lineHeight">@dimen/line_button</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>

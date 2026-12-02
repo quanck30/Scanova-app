@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 先生への連絡案内（m/TeacherNote）の背景 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/mobile_brand_tint" />
+    <corners android:radius="@dimen/radius_20" />
+</shape>

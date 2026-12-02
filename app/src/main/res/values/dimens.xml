@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  余白・大きさ・角の丸み。正本は Figma の変数コレクション Scanova/Size と画面設計書 3.6。
+  余白は 4 の倍数だけを使う（3.6）。数字をレイアウトに直接書かず、ここから使う（U9）。
+-->
+<resources>
+    <!--
+      余白の目安（3.6）：部品の中の小さな間は 4・8、部品どうしは 12・16、
+      かたまりどうしは 24・32、画面の左右は 24。
+    -->
+    <dimen name="space_4">4dp</dimen>
+    <dimen name="space_8">8dp</dimen>
+    <dimen name="space_12">12dp</dimen>
+    <dimen name="space_16">16dp</dimen>
+    <dimen name="space_20">20dp</dimen>
+    <dimen name="space_24">24dp</dimen>
+    <dimen name="space_32">32dp</dimen>
+    <dimen name="space_40">40dp</dimen>
+    <dimen name="space_48">48dp</dimen>
+
+    <!-- タップできる部分の最小の大きさ（U3） -->
+    <dimen name="size_touch">48dp</dimen>
+    <!-- ボタン・入力欄の高さ -->
+    <dimen name="size_field">52dp</dimen>
+    <!-- 下のタブの高さ。Figma に変数がないため、画面設計書 3.6 の値を使う -->
+    <dimen name="size_tab_bar">72dp</dimen>
+
+    <!-- 角の丸み（3.6）：入力欄・ボタン 16、カード 16〜24、シートの上 32 -->
+    <dimen name="radius_16">16dp</dimen>
+    <dimen name="radius_24">24dp</dimen>
+    <dimen name="radius_32">32dp</dimen>
+
+    <!--
+      文字の大きさと行の高さ（Figma のテキストスタイル Mobile/*。画面設計書 3.6 の例と同じ）。
+      行の高さも 4 の倍数にして、縦の並びがずれないようにする。
+    -->
+    <dimen name="text_title">22sp</dimen>
+    <dimen name="line_title">32sp</dimen>
+    <dimen name="text_body">15sp</dimen>
+    <dimen name="line_body">24sp</dimen>
+    <dimen name="text_label">14sp</dimen>
+    <dimen name="line_label">20sp</dimen>
+    <dimen name="text_caption">13sp</dimen>
+    <dimen name="line_caption">20sp</dimen>
+    <dimen name="text_button">16sp</dimen>
+    <dimen name="line_button">24sp</dimen>
+
+    <!-- ここから下は Figma の部品・画面に直接書かれている値（変数になっていないもの） -->
+    <!-- 先生への連絡案内（m/TeacherNote）の角 -->
+    <dimen name="radius_20">20dp</dimen>
+    <dimen name="size_icon_note">22dp</dimen>
+    <dimen name="size_icon_error">18dp</dimen>
+    <!-- ログイン画面の上部：ロゴの白いタイルと、その中のロゴ -->
+    <dimen name="size_logo_tile">120dp</dimen>
+    <dimen name="radius_logo_tile">28dp</dimen>
+    <dimen name="size_logo">108dp</dimen>
+    <!-- ログイン画面：上部の帯の高さと、白いシートの上端の位置（3.5b：全状態で同じ位置） -->
+    <dimen name="size_login_header">340dp</dimen>
+    <dimen name="space_sheet_top">300dp</dimen>
+    <!--
+      ログイン画面の上部の飾りの円（3.5）の大きさと位置。Figma の値そのまま。
+      円が帯の外にはみ出す形なので、位置にはマイナスの値もある。
+    -->
+    <dimen name="login_circle_large_size">280dp</dimen>
+    <dimen name="login_circle_large_start">168dp</dimen>
+    <dimen name="login_circle_large_top">-72dp</dimen>
+    <dimen name="login_circle_small_size">152dp</dimen>
+    <dimen name="login_circle_small_start">-48dp</dimen>
+    <dimen name="login_circle_small_top">180dp</dimen>
+
+    <!-- 小さなアイコン・バッジの角 -->
+    <dimen name="radius_12">12dp</dimen>
+    <!-- 上部の左のロゴ（m/LogoMark）。M-001 以外の画面で画面名の左に置く -->
+    <dimen name="size_logo_mark">32dp</dimen>
+    <!-- 条件チェック（m/CheckItem）の丸 -->
+    <dimen name="size_icon_check_item">18dp</dimen>
+    <!--
+      手続きの画面（3.5b）の上部の右の大きなアイコン（タイル）と、そこに添えるバッジ。
+      Figma ではタイルは -8 度、バッジは 10 度だけ傾けてある。位置は Figma の値を 4 の倍数に丸めたもの。
+      横の位置は「画面の右端から」で決める（end）。左端から決めると、幅が 360dp より広い端末で右に余白ができ、
+      画面名とも重なってしまうため。
+    -->
+    <dimen name="hero_tile_size">84dp</dimen>
+    <dimen name="hero_tile_end">36dp</dimen>
+    <dimen name="hero_tile_top">88dp</dimen>
+    <dimen name="hero_icon_size">52dp</dimen>
+    <dimen name="hero_badge_size">36dp</dimen>
+    <dimen name="hero_badge_end">28dp</dimen>
+    <dimen name="hero_badge_top">164dp</dimen>
+    <dimen name="hero_badge_icon_size">20dp</dimen>
+
+    <!--
+      M-012 パスワード設定：上部の帯の高さと、白いシートの上端の位置（3.5b：全状態で y=212）。
+      大きい飾りの円はログイン画面と同じ値（login_circle_large_*）を使う。小さい円だけ位置が違う。
+    -->
+    <dimen name="size_password_header">252dp</dimen>
+    <dimen name="space_password_sheet_top">212dp</dimen>
+    <dimen name="password_circle_small_top">92dp</dimen>
+</resources>
