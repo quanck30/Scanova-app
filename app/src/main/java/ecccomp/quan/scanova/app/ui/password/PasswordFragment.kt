@@ -12,6 +12,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
 import ecccomp.quan.scanova.app.R
 import ecccomp.quan.scanova.app.databinding.FragmentPasswordBinding
 
@@ -46,6 +47,17 @@ class PasswordFragment : Fragment() {
         }
         viewModel.isConfirmPasswordVisible.observe(viewLifecycleOwner) { visible ->
             showPassword(binding.confirmPasswordInput, binding.confirmPasswordToggle, visible)
+        }
+
+        viewModel.navigateToLogin.observe(viewLifecycleOwner) { shouldNavigate ->
+            if (shouldNavigate) {
+                findNavController().navigate(R.id.action_password_to_login)
+                viewModel.onNavigatedToLogin()
+            }
+        }
+
+        binding.backToLoginButton.setOnClickListener {
+            viewModel.onBackToLoginClicked()
         }
 
         binding.newPasswordToggle.setOnClickListener {

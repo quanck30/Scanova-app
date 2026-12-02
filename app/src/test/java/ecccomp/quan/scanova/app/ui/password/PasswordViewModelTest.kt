@@ -43,6 +43,32 @@ class PasswordViewModelTest {
     }
 
     @Test
+    fun 最初はログイン画面へ移る合図は出ていない() {
+        val viewModel = PasswordViewModel()
+
+        assertEquals(false, viewModel.navigateToLogin.value)
+    }
+
+    @Test
+    fun ログイン画面に戻るを押すと合図が出る() {
+        val viewModel = PasswordViewModel()
+
+        viewModel.onBackToLoginClicked()
+
+        assertEquals(true, viewModel.navigateToLogin.value)
+    }
+
+    @Test
+    fun ログイン画面へ移し終えたと伝えると合図が戻る() {
+        val viewModel = PasswordViewModel()
+        viewModel.onBackToLoginClicked()
+
+        viewModel.onNavigatedToLogin()
+
+        assertEquals(false, viewModel.navigateToLogin.value)
+    }
+
+    @Test
     fun 片方を表示してももう片方は隠れたまま() {
         val viewModel = PasswordViewModel()
 

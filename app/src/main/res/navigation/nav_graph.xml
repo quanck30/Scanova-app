@@ -31,6 +31,20 @@
         android:id="@+id/passwordFragment"
         android:name="ecccomp.quan.scanova.app.ui.password.PasswordFragment"
         android:label="@string/password_setup_title"
-        tools:layout="@layout/fragment_password" />
+        tools:layout="@layout/fragment_password">
+
+        <!--
+          「ログイン画面に戻る」の矢印。
+          popUpTo＋popUpToInclusive="true"：戻る前に、履歴（back stack）からログイン画面までを全部消す。
+          消さないと履歴が「ログイン → M-012 → ログイン」と積み重なり、
+          戻ったログイン画面で端末の「戻る」を押すと、また M-012 が出てしまう。
+          ログイン画面は新しく作り直されるので、入力欄も空に戻る（ログアウトした後と同じ見た目）。
+        -->
+        <action
+            android:id="@+id/action_password_to_login"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
 
 </navigation>
