@@ -118,4 +118,24 @@
     <dimen name="device_hero_badge_size">40dp</dimen>
     <dimen name="device_hero_badge_end">28dp</dimen>
     <dimen name="device_hero_badge_top">168dp</dimen>
+
+    <!-- 下のタブ・上部の小さな画面名の文字（Figma の Mobile/Tab・Mobile/Heading） -->
+    <dimen name="text_tab">12sp</dimen>
+    <dimen name="line_tab">16sp</dimen>
+    <dimen name="text_heading">16sp</dimen>
+    <dimen name="line_heading">24sp</dimen>
+
+    <!--
+      タブの画面（3.5b）の共通の枠（m/HeaderMain）：上部の帯の高さ 224、白いシートの上端 184。
+      飾りの円は Figma では左端から置いてある（左 200・244）。端末の幅が変わっても右上に来るよう、
+      右端からの位置（end）に直した。円が帯の右にはみ出すので、マイナスの値になる。
+    -->
+    <dimen name="size_tab_header">224dp</dimen>
+    <dimen name="space_tab_sheet_top">184dp</dimen>
+    <dimen name="tab_circle_large_size">240dp</dimen>
+    <dimen name="tab_circle_large_end">-80dp</dimen>
+    <dimen name="tab_circle_large_top">-72dp</dimen>
+    <dimen name="tab_circle_small_size">120dp</dimen>
+    <dimen name="tab_circle_small_end">-4dp</dimen>
+    <dimen name="tab_circle_small_top">104dp</dimen>
 </resources>

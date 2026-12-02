@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  タブの画面（M-002・M-005・M-006・M-009）の共通の枠（3.5b「タブの画面」）。
+  TabScreenFragment がこの枠を作り、各画面は自分の中身を2つの「差し込み口」に入れる：
+    ・headerSlot   … 上部の緑の帯の、画面名の下（例：ホームの大きな日付）
+    ・sheetContent … 白いシートの中
+
+  手続きの画面（ログイン・M-012・M-010）との違い：
+    ・あちらは画面全体がスクロールする。
+    ・こちらは緑の帯が動かず、白いシートの中だけがスクロールする。
+      タブの画面は中身（時間割・履歴の一覧など）が長いので、上部の帯がいつも見えるようにするため。
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/mobile_white">
+
+    <!-- ===== 上部の緑の帯（m/HeaderMain。高さ 224、動かない） ===== -->
+    <FrameLayout
+        android:id="@+id/header"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/size_tab_header"
+        android:background="@color/mobile_brand"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- 飾りの円（大）。位置は右端から決める（dimens.xml のコメントを参照） -->
+        <View
+            android:layout_width="@dimen/tab_circle_large_size"
+            android:layout_height="@dimen/tab_circle_large_size"
+            android:layout_gravity="end"
+            android:layout_marginTop="@dimen/tab_circle_large_top"
+            android:layout_marginEnd="@dimen/tab_circle_large_end"
+            android:alpha="0.55"
+            android:background="@drawable/bg_circle"
+            android:backgroundTint="@color/mobile_brand_mid" />
+
+        <!-- 飾りの円（小） -->
+        <View
+            android:layout_width="@dimen/tab_circle_small_size"
+            android:layout_height="@dimen/tab_circle_small_size"
+            android:layout_gravity="end"
+            android:layout_marginTop="@dimen/tab_circle_small_top"
+            android:layout_marginEnd="@dimen/tab_circle_small_end"
+            android:alpha="0.35"
+            android:background="@drawable/bg_circle"
+            android:backgroundTint="@color/mobile_brand_pale" />
+
+        <!-- 上の余白は TabScreenFragment で「40dp＋ステータスバーの高さ」に変える -->
+        <LinearLayout
+            android:id="@+id/headerContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/space_24"
+            android:paddingTop="@dimen/space_40"
+            android:paddingEnd="@dimen/space_24">
+
+            <!-- ロゴ＋画面名 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="@dimen/size_logo_mark"
+                    android:layout_height="@dimen/size_logo_mark"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/logo_mark" />
+
+                <!-- 画面名は各画面が titleRes で渡す -->
+                <TextView
+                    android:id="@+id/title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_12"
+                    android:accessibilityHeading="true"
+                    android:textAppearance="@style/TextAppearance.Scanova.Heading"
+                    android:textColor="@color/mobile_white"
+                    tools:targetApi="28"
+                    tools:text="ホーム" />
+            </LinearLayout>
+
+            <!-- 差し込み口①：画面ごとの上部の中身（なくてもよい） -->
+            <FrameLayout
+                android:id="@+id/headerSlot"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_16" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!--
+      ===== 白いシート（上端 184。下は画面の下＝下のタブのすぐ上まで） =====
+      シートそのものは動かず、中の NestedScrollView だけがスクロールする。
+      ConstraintLayout は後に書いた部品が上に重なるので、シートは緑の帯の下の 40dp に重なって見える。
+    -->
+    <FrameLayout
+        android:id="@+id/sheet"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/space_tab_sheet_top"
+        android:background="@drawable/bg_sheet"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/sheetScroll"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <!-- 差し込み口②：画面ごとのシートの中身。上から縦に並べる -->
+            <LinearLayout
+                android:id="@+id/sheetContent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/space_24"
+                android:paddingTop="@dimen/space_24"
+                android:paddingEnd="@dimen/space_24"
+                android:paddingBottom="@dimen/space_16" />
+        </androidx.core.widget.NestedScrollView>
+    </FrameLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

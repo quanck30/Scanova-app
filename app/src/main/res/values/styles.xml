@@ -48,6 +48,20 @@
         <item name="android:textColor">@color/mobile_text</item>
     </style>
 
+    <!-- 小さな見出し（例：タブの画面の上部の画面名）。Figma の Mobile/Heading -->
+    <style name="TextAppearance.Scanova.Heading" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textSize">@dimen/text_heading</item>
+        <item name="lineHeight">@dimen/line_heading</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/mobile_text</item>
+    </style>
+
+    <!-- 下のタブの文字。色は下のタブ側（color/tab_item.xml）で付ける。Figma の Mobile/Tab -->
+    <style name="TextAppearance.Scanova.Tab" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textSize">@dimen/text_tab</item>
+        <item name="lineHeight">@dimen/line_tab</item>
+    </style>
+
     <!-- ボタンの文字 -->
     <style name="TextAppearance.Scanova.Button" parent="TextAppearance.Material3.LabelLarge">
         <item name="android:textSize">@dimen/text_button</item>
