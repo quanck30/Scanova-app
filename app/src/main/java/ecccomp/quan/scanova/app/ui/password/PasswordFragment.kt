@@ -64,6 +64,17 @@ class PasswordFragment : Fragment() {
             }
         }
 
+        viewModel.navigateToDevice.observe(viewLifecycleOwner) { shouldNavigate ->
+            if (shouldNavigate) {
+                findNavController().navigate(R.id.action_password_to_device)
+                viewModel.onNavigatedToDevice()
+            }
+        }
+
+        binding.submitButton.setOnClickListener {
+            viewModel.onSubmitClicked()
+        }
+
         binding.backToLoginButton.setOnClickListener {
             viewModel.onBackToLoginClicked()
         }
