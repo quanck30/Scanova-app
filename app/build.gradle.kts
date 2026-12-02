@@ -49,6 +49,8 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.ktx)
     implementation(libs.androidx.lifecycle.livedata.ktx)
     testImplementation(libs.junit)
+    // テストだけで使う（アプリには入らない）。LiveData を JUnit のテストで動かすための InstantTaskExecutorRule が入っている
+    testImplementation(libs.androidx.arch.core.testing)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
 }
