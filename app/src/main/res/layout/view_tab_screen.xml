@@ -7,10 +7,15 @@
 
   手続きの画面（ログイン・M-012・M-010）との違い：
     ・あちらは画面全体がスクロールする。
-    ・こちらは緑の帯が動かず、白いシートの中だけがスクロールする。
-      タブの画面は中身（時間割・履歴の一覧など）が長いので、上部の帯がいつも見えるようにするため。
+    ・こちらは緑の帯が動かず、白いシートが上下に動く（2026-12-03 Quân の決定）：
+      上へスクロールすると、まずシートが画面名（ロゴ＋「ホーム」など）のすぐ下まで上がり、
+      そこで止まってから、シートの中身がスクロールする。下へ戻すと逆の順に動く。
+      ロゴと画面名はいつも見えたまま、中身（時間割・履歴の一覧など）を広く見せるため。
+
+  CoordinatorLayout：中の部品どうしの動きを「behavior（振る舞い）」でつなぐ入れ物。
+  ここでは白いシートに BottomSheetBehavior（下から出るシートの動き）を付けて、上の動きを作る。
 -->
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -20,12 +25,9 @@
     <!-- ===== 上部の緑の帯（m/HeaderMain。高さ 176、動かない） ===== -->
     <FrameLayout
         android:id="@+id/header"
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="@dimen/size_tab_header"
-        android:background="@color/mobile_brand"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        android:background="@color/mobile_brand">
 
         <!-- 飾りの円（大）。位置は右端から決める（dimens.xml のコメントを参照） -->
         <View
@@ -62,7 +64,7 @@
             android:paddingTop="@dimen/space_16"
             android:paddingEnd="@dimen/space_24">
 
-            <!-- ロゴ＋画面名 -->
+            <!-- ロゴ＋画面名。白いシートは、上がりきるとこの行の 16dp 下で止まる（TabScreenFragment） -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -98,20 +100,28 @@
     </FrameLayout>
 
     <!--
-      ===== 白いシート（上端 136。下は画面の下＝下のタブのすぐ上まで） =====
-      シートそのものは動かず、中の NestedScrollView だけがスクロールする。
-      ConstraintLayout は後に書いた部品が上に重なるので、シートは緑の帯の下の 40dp に重なって見える。
+      ===== 白いシート（ふだんは上端 136。上がりきると画面名のすぐ下） =====
+      ・layout_behavior：このシートに BottomSheetBehavior（下から出るシートの動き）を付ける。
+        中の NestedScrollView を上へスクロールすると、先にシートが上がり、上がりきってから中身がスクロールする。
+      ・behavior_hideable="false"：下へ引いても、シートを消さない（ふだんの位置で止まる）。
+      ・シートの高さと、ふだんの位置（peekHeight）は、画面の高さとステータスバーの高さで変わるので、
+        TabScreenFragment が決める（ここでは仮の値）。
+      ・gestureInsetBottomIgnored・padding〜SystemWindowInsets：BottomSheetBehavior は、ジェスチャーの操作の所や
+        ステータスバーの分を自分で足そうとする。位置は TabScreenFragment が全部決めるので、止める。
+      CoordinatorLayout は後に書いた部品が上に重なるので、シートは緑の帯の下の 40dp に重なって見える。
     -->
     <FrameLayout
         android:id="@+id/sheet"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_marginTop="@dimen/space_tab_sheet_top"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
         android:background="@drawable/bg_sheet"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        app:behavior_hideable="false"
+        app:gestureInsetBottomIgnored="true"
+        app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior"
+        app:paddingBottomSystemWindowInsets="false"
+        app:paddingLeftSystemWindowInsets="false"
+        app:paddingRightSystemWindowInsets="false"
+        app:paddingTopSystemWindowInsets="false">
 
         <androidx.core.widget.NestedScrollView
             android:id="@+id/sheetScroll"
@@ -131,4 +141,4 @@
         </androidx.core.widget.NestedScrollView>
     </FrameLayout>
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
