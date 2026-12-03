@@ -49,7 +49,10 @@
             android:background="@drawable/bg_circle"
             android:backgroundTint="@color/mobile_brand_pale" />
 
-        <!-- 上の余白は TabScreenFragment で「40dp＋ステータスバーの高さ」に変える -->
+        <!--
+          上の余白 40dp は Figma のまま。ステータスバーの分は、TabScreenFragment が
+          帯（header）の上の余白として足すので、ここでは足さない。
+        -->
         <LinearLayout
             android:id="@+id/headerContent"
             android:layout_width="match_parent"

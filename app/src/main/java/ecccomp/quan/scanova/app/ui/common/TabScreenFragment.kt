@@ -72,14 +72,35 @@ abstract class TabScreenFragment : Fragment() {
     }
 
     /**
-     * 上部の中身の上の余白を「40dp＋ステータスバーの高さ」にする。
-     * 理由は LoginFragment の keepLogoBelowStatusBar と同じ（緑の帯はステータスバーの裏まで伸びているため）。
+     * Figma の上部（360×800 の絵）を、まるごとステータスバーの高さだけ下へずらす。
+     *
+     * Figma の絵にはステータスバーがない（ロゴ y=40、大きな数字 y=88〜144、シート y=184、帯の高さ 224）。
+     * 実際の端末では、緑の帯はステータスバーの裏まで伸びている（MainActivity の edge-to-edge）。
+     * 中身だけを下げてシートの位置をそのままにすると、大きな数字がシートの下に隠れてしまう。
+     * そこで、次の3つを同じ量（ステータスバーの高さ）だけ動かす：
+     *   ・緑の帯：上の余白をステータスバーの高さにし、その分だけ帯を高くする
+     *     （FrameLayout は中の部品を余白の内側に置くので、ロゴ・画面名・飾りの円がいっしょに下がる）
+     *   ・白いシート：上端をその分だけ下げる
+     * ステータスバーの裏に見えるのは、緑の色だけになる。
      */
     private fun keepHeaderBelowStatusBar() {
-        val baseTop = resources.getDimensionPixelSize(R.dimen.space_40)
-        ViewCompat.setOnApplyWindowInsetsListener(frame.headerContent) { v, insets ->
+        val headerHeight = resources.getDimensionPixelSize(R.dimen.size_tab_header)
+        val sheetTop = resources.getDimensionPixelSize(R.dimen.space_tab_sheet_top)
+
+        // ステータスバーの高さは端末ごとに違い、画面ができた後にしか分からない。
+        // そのため「高さが分かったら呼ばれる」listener の中で大きさを決める
+        ViewCompat.setOnApplyWindowInsetsListener(frame.root) { _, insets ->
             val statusBarTop = insets.getInsets(WindowInsetsCompat.Type.statusBars()).top
-            v.setPadding(v.paddingLeft, baseTop + statusBarTop, v.paddingRight, v.paddingBottom)
+
+            frame.header.setPadding(0, statusBarTop, 0, 0)
+            val headerParams = frame.header.layoutParams
+            headerParams.height = headerHeight + statusBarTop
+            frame.header.layoutParams = headerParams
+
+            val sheetParams = frame.sheet.layoutParams as ViewGroup.MarginLayoutParams
+            sheetParams.topMargin = sheetTop + statusBarTop
+            frame.sheet.layoutParams = sheetParams
+
             insets
         }
     }
