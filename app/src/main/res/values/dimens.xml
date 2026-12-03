@@ -126,18 +126,21 @@
     <dimen name="line_heading">24sp</dimen>
 
     <!--
-      タブの画面（3.5b）の共通の枠（m/HeaderMain）：上部の帯の高さ 224、白いシートの上端 184。
+      タブの画面（3.5b）の共通の枠（m/HeaderMain）：上部の帯の高さ 176、白いシートの上端 136。
+      Figma（帯 224・シート 184）より 48 小さくした（2026-12-03 Quân の決定。緑の帯が大きすぎたため）：
+      上の余白 40 → 16、画面名と大きな数字の間 16 → 8、大きな数字とシートの間 40 → 24。
       飾りの円は Figma では左端から置いてある（左 200・244）。端末の幅が変わっても右上に来るよう、
       右端からの位置（end）に直した。円が帯の右にはみ出すので、マイナスの値になる。
     -->
-    <dimen name="size_tab_header">224dp</dimen>
-    <dimen name="space_tab_sheet_top">184dp</dimen>
+    <dimen name="size_tab_header">176dp</dimen>
+    <dimen name="space_tab_sheet_top">136dp</dimen>
     <dimen name="tab_circle_large_size">240dp</dimen>
     <dimen name="tab_circle_large_end">-80dp</dimen>
     <dimen name="tab_circle_large_top">-72dp</dimen>
     <dimen name="tab_circle_small_size">120dp</dimen>
     <dimen name="tab_circle_small_end">-4dp</dimen>
-    <dimen name="tab_circle_small_top">104dp</dimen>
+    <!-- 小さい円は帯の下の端にそろえる（176 - 120 = 56） -->
+    <dimen name="tab_circle_small_top">56dp</dimen>
 
     <!-- 大きな数字（例：ホームの上部の日付）。Figma の Mobile/Display -->
     <dimen name="text_display">52sp</dimen>
