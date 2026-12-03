@@ -45,6 +45,83 @@
             app:destination="@id/loginFragment"
             app:popUpTo="@id/loginFragment"
             app:popUpToInclusive="true" />
+
+        <!--
+          仮：「設定する」で M-010 へ移る矢印（API を作るまで、画面を順に試せるようにするため）。
+          本当は、パスワードを変えたら M-001 に戻り、もう一度ログインした後に M-010 へ進む（6.2・6.3）。
+        -->
+        <action
+            android:id="@+id/action_password_to_device"
+            app:destination="@id/deviceRegisterFragment" />
     </fragment>
+
+    <!-- M-010 端末登録 -->
+    <fragment
+        android:id="@+id/deviceRegisterFragment"
+        android:name="ecccomp.quan.scanova.app.ui.device.DeviceRegisterFragment"
+        android:label="@string/device_register_title"
+        tools:layout="@layout/fragment_device_register">
+
+        <!-- 「ログアウト」の矢印。履歴の消し方は action_password_to_login と同じ -->
+        <action
+            android:id="@+id/action_device_to_login"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+
+        <!--
+          仮：「この端末を登録する」で M-002 へ移る矢印（API（A-05）を作るまで、画面を順に試せるようにするため）。
+          ログイン画面までの履歴を全部消す。消さないと、ホームで「戻る」を押したときに
+          M-010・M-012・ログイン画面へ戻ってしまう。ホームで「戻る」を押したらアプリを閉じる。
+        -->
+        <action
+            android:id="@+id/action_device_to_home"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!--
+      ===== 下のタブの4つの画面 =====
+      ここへの移動は action ではなく、MainActivity が下のタブの id（＝この画面の id）で行う。
+    -->
+
+    <!-- M-002 ホーム -->
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="ecccomp.quan.scanova.app.ui.home.HomeFragment"
+        android:label="@string/home_title">
+
+        <!-- 「次の授業」カードの「QRで出席する」→ M-003。戻るとホームに戻る -->
+        <action
+            android:id="@+id/action_home_to_qrScan"
+            app:destination="@id/qrScanFragment" />
+    </fragment>
+
+    <!-- M-005 出席状況・履歴 -->
+    <fragment
+        android:id="@+id/attendanceFragment"
+        android:name="ecccomp.quan.scanova.app.ui.attendance.AttendanceFragment"
+        android:label="@string/attendance_title" />
+
+    <!-- M-006 申請状況・履歴 -->
+    <fragment
+        android:id="@+id/requestsFragment"
+        android:name="ecccomp.quan.scanova.app.ui.requests.RequestsFragment"
+        android:label="@string/requests_title" />
+
+    <!-- M-009 アカウント・登録端末情報 -->
+    <fragment
+        android:id="@+id/accountFragment"
+        android:name="ecccomp.quan.scanova.app.ui.account.AccountFragment"
+        android:label="@string/account_title" />
+
+    <!--
+      M-003 QRコード読取（いまは枠だけ）。下のタブの画面ではないので、MainActivity は下のタブを隠す。
+    -->
+    <fragment
+        android:id="@+id/qrScanFragment"
+        android:name="ecccomp.quan.scanova.app.ui.qr.QrScanFragment"
+        android:label="@string/qr_scan_title" />
 
 </navigation>

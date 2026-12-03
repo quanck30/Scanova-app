@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  M-010 端末登録（Figma「M-010 端末登録｜① 登録の案内」）。
+  形はログイン画面・パスワード設定画面と同じ「手続きの画面」（3.5b）：
+    ・上部の緑の帯（ロゴ＋画面名、右に大きな端末のアイコン）
+    ・白いシート（上端は 280dp）
+    ・下のボタンの帯（いつも画面の下に固定）
+  この画面には入力欄がないので、キーボードでシートを上げる処理（raiseSheetWhenTyping）は使わない。
+  中身が画面より長い端末では、ほかの2画面と同じく画面全体がスクロールする。
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.device.DeviceRegisterFragment">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toTopOf="@id/bottomBar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <!-- ===== 上部の緑の帯 ===== -->
+            <FrameLayout
+                android:id="@+id/header"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/size_device_header"
+                android:background="@color/mobile_brand">
+
+                <!-- 飾りの円（大）。ログイン画面と同じ大きさ・位置 -->
+                <View
+                    android:layout_width="@dimen/login_circle_large_size"
+                    android:layout_height="@dimen/login_circle_large_size"
+                    android:layout_marginStart="@dimen/login_circle_large_start"
+                    android:layout_marginTop="@dimen/login_circle_large_top"
+                    android:alpha="0.55"
+                    android:background="@drawable/bg_circle"
+                    android:backgroundTint="@color/mobile_brand_mid" />
+
+                <!-- 飾りの円（小） -->
+                <View
+                    android:layout_width="@dimen/login_circle_small_size"
+                    android:layout_height="@dimen/login_circle_small_size"
+                    android:layout_marginStart="@dimen/login_circle_small_start"
+                    android:layout_marginTop="@dimen/device_circle_small_top"
+                    android:alpha="0.35"
+                    android:background="@drawable/bg_circle"
+                    android:backgroundTint="@color/mobile_brand_pale" />
+
+                <!-- 大きな端末のアイコンのタイル（飾り）。考え方は M-012 の鍵のタイルと同じ -->
+                <FrameLayout
+                    android:layout_width="@dimen/device_hero_tile_size"
+                    android:layout_height="@dimen/device_hero_tile_size"
+                    android:layout_gravity="end"
+                    android:layout_marginTop="@dimen/device_hero_tile_top"
+                    android:layout_marginEnd="@dimen/device_hero_tile_end"
+                    android:background="@drawable/bg_device_hero_tile"
+                    android:importantForAccessibility="noHideDescendants"
+                    android:rotation="-8">
+
+                    <ImageView
+                        android:layout_width="@dimen/size_icon_56"
+                        android:layout_height="@dimen/size_icon_56"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_device"
+                        app:tint="@color/mobile_brand" />
+                </FrameLayout>
+
+                <!-- タイルの右下に重ねる小さなバッジ（飾り） -->
+                <FrameLayout
+                    android:layout_width="@dimen/device_hero_badge_size"
+                    android:layout_height="@dimen/device_hero_badge_size"
+                    android:layout_gravity="end"
+                    android:layout_marginTop="@dimen/device_hero_badge_top"
+                    android:layout_marginEnd="@dimen/device_hero_badge_end"
+                    android:background="@drawable/bg_hero_badge"
+                    android:importantForAccessibility="noHideDescendants"
+                    android:rotation="10">
+
+                    <ImageView
+                        android:layout_width="@dimen/size_icon_24"
+                        android:layout_height="@dimen/size_icon_24"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_check_badge" />
+                </FrameLayout>
+
+                <!-- ロゴ＋画面名。上の余白は DeviceRegisterFragment で「48dp＋ステータスバーの高さ」に変える -->
+                <LinearLayout
+                    android:id="@+id/titleRow"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_24"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingTop="@dimen/space_48">
+
+                    <ImageView
+                        android:layout_width="@dimen/size_logo_mark"
+                        android:layout_height="@dimen/size_logo_mark"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/logo_mark" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_12"
+                        android:accessibilityHeading="true"
+                        android:text="@string/device_register_title"
+                        android:textAppearance="@style/TextAppearance.Scanova.Title"
+                        android:textColor="@color/mobile_white"
+                        tools:targetApi="28" />
+                </LinearLayout>
+            </FrameLayout>
+
+            <!-- ===== 白いシート（上端は 280dp） ===== -->
+            <LinearLayout
+                android:id="@+id/sheet"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginTop="@dimen/space_device_sheet_top"
+                android:background="@drawable/bg_sheet"
+                android:orientation="vertical"
+                android:padding="@dimen/space_24">
+
+                <!-- ＝＝「この端末」のカード（6.3 P1：機種名だけ出す。ANDROID_ID は出さない） ＝＝ -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_device_card"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/space_16">
+
+                    <FrameLayout
+                        android:layout_width="@dimen/size_icon_56"
+                        android:layout_height="@dimen/size_icon_56"
+                        android:background="@drawable/bg_device_icon_tile">
+
+                        <ImageView
+                            android:layout_width="@dimen/size_icon_32"
+                            android:layout_height="@dimen/size_icon_32"
+                            android:layout_gravity="center"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_device"
+                            app:tint="@color/mobile_accent" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_16"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/device_this_device"
+                            android:textAppearance="@style/TextAppearance.Scanova.Caption"
+                            android:textColor="@color/mobile_accent_tint" />
+
+                        <!-- 機種名は DeviceRegisterFragment が端末から読んで入れる -->
+                        <TextView
+                            android:id="@+id/deviceName"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="@style/TextAppearance.Scanova.CardTitle"
+                            android:textColor="@color/mobile_white"
+                            tools:text="Pixel 8" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_20"
+                    android:text="@string/device_register_intro"
+                    android:textAppearance="@style/TextAppearance.Scanova.Body" />
+
+                <!-- ＝＝ チェック付きの案内（3行） ＝＝ -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_20"
+                    android:background="@drawable/bg_info_list"
+                    android:orientation="vertical"
+                    android:padding="@dimen/space_16">
+
+                    <!--
+                      1行 ＝ チェックのアイコン＋文。文が2行になってもアイコンが1行目の横に来るよう、
+                      drawableStart（文の高さの真ん中に来る）ではなく、ImageView と TextView を並べる
+                    -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="@dimen/size_icon_check_item"
+                            android:layout_height="@dimen/size_icon_check_item"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_check_circle" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/space_8"
+                            android:layout_weight="1"
+                            android:text="@string/device_rule_qr_only"
+                            android:textAppearance="@style/TextAppearance.Scanova.Caption"
+                            android:textColor="@color/mobile_text" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_8"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="@dimen/size_icon_check_item"
+                            android:layout_height="@dimen/size_icon_check_item"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_check_circle" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/space_8"
+                            android:layout_weight="1"
+                            android:text="@string/device_rule_one_per_student"
+                            android:textAppearance="@style/TextAppearance.Scanova.Caption"
+                            android:textColor="@color/mobile_text" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_8"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="@dimen/size_icon_check_item"
+                            android:layout_height="@dimen/size_icon_check_item"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_check_circle" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/space_8"
+                            android:layout_weight="1"
+                            android:text="@string/device_rule_change_by_teacher"
+                            android:textAppearance="@style/TextAppearance.Scanova.Caption"
+                            android:textColor="@color/mobile_text" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </FrameLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- ===== 下のボタンの帯（いつも画面の下に固定） ===== -->
+    <LinearLayout
+        android:id="@+id/bottomBar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_bottom_bar"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/space_24"
+        android:paddingTop="@dimen/space_12"
+        android:paddingEnd="@dimen/space_24"
+        android:paddingBottom="@dimen/space_16"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <!-- いまは押すと M-002 へ移るだけ（仮）。端末登録（A-05）は、API を呼ぶ変更で足す -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/registerButton"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/size_field"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:text="@string/device_register_button"
+            android:textAppearance="@style/TextAppearance.Scanova.Button"
+            app:cornerRadius="@dimen/radius_16" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/logoutButton"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/size_touch"
+            android:layout_marginTop="@dimen/space_8"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:text="@string/device_logout"
+            android:textAppearance="@style/TextAppearance.Scanova.Button"
+            android:textColor="@color/mobile_brand"
+            app:cornerRadius="@dimen/radius_16" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

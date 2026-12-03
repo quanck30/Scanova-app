@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  下のタブのアイコンと文字の色。selector は「状態ごとに色を変える」仕組み。
+  上から順に見て、最初に当てはまった色を使う。
+  state_checked="true"（今のタブ）はアクセント色、それ以外は補足の文字の色（3.5：今のタブはアクセント色）。
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/mobile_accent" android:state_checked="true" />
+    <item android:color="@color/mobile_text_sub" />
+</selector>

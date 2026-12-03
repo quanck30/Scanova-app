@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  バナー（m/Banner）の形：角 20 の四角。
+  色は種類（エラー・案内・成功）で変わるので白にしておき、使う側で backgroundTint を付ける。
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/mobile_white" />
+    <corners android:radius="@dimen/radius_20" />
+</shape>

@@ -44,6 +44,8 @@
     <dimen name="line_caption">20sp</dimen>
     <dimen name="text_button">16sp</dimen>
     <dimen name="line_button">24sp</dimen>
+    <dimen name="text_card_title">20sp</dimen>
+    <dimen name="line_card_title">28sp</dimen>
 
     <!-- ここから下は Figma の部品・画面に直接書かれている値（変数になっていないもの） -->
     <!-- 先生への連絡案内（m/TeacherNote）の角 -->
@@ -96,4 +98,71 @@
     <dimen name="size_password_header">252dp</dimen>
     <dimen name="space_password_sheet_top">212dp</dimen>
     <dimen name="password_circle_small_top">92dp</dimen>
+
+    <dimen name="radius_28">28dp</dimen>
+    <dimen name="size_icon_24">24dp</dimen>
+    <dimen name="size_icon_32">32dp</dimen>
+    <dimen name="size_icon_56">56dp</dimen>
+
+    <!--
+      M-010 端末登録：上部の帯の高さと、白いシートの上端の位置（3.5b：全状態で y=280）。
+      大きい飾りの円はログイン画面と同じ。小さい円だけ位置が違う。
+    -->
+    <dimen name="size_device_header">320dp</dimen>
+    <dimen name="space_device_sheet_top">280dp</dimen>
+    <dimen name="device_circle_small_top">160dp</dimen>
+    <!-- M-010 の上部の右の大きなアイコン（M-012 より大きい）。考え方は hero_* と同じ -->
+    <dimen name="device_hero_tile_size">92dp</dimen>
+    <dimen name="device_hero_tile_end">36dp</dimen>
+    <dimen name="device_hero_tile_top">88dp</dimen>
+    <dimen name="device_hero_badge_size">40dp</dimen>
+    <dimen name="device_hero_badge_end">28dp</dimen>
+    <dimen name="device_hero_badge_top">168dp</dimen>
+
+    <!-- 下のタブ・上部の小さな画面名の文字（Figma の Mobile/Tab・Mobile/Heading） -->
+    <dimen name="text_tab">12sp</dimen>
+    <dimen name="line_tab">16sp</dimen>
+    <dimen name="text_heading">16sp</dimen>
+    <dimen name="line_heading">24sp</dimen>
+
+    <!--
+      タブの画面（3.5b）の共通の枠（m/HeaderMain）：上部の帯の高さ 176、白いシートの上端 136。
+      Figma（帯 224・シート 184）より 48 小さくした（2026-12-03 Quân の決定。緑の帯が大きすぎたため）：
+      上の余白 40 → 16、画面名と大きな数字の間 16 → 8、大きな数字とシートの間 40 → 24。
+      飾りの円は Figma では左端から置いてある（左 200・244）。端末の幅が変わっても右上に来るよう、
+      右端からの位置（end）に直した。円が帯の右にはみ出すので、マイナスの値になる。
+    -->
+    <dimen name="size_tab_header">176dp</dimen>
+    <dimen name="space_tab_sheet_top">136dp</dimen>
+    <dimen name="tab_circle_large_size">240dp</dimen>
+    <dimen name="tab_circle_large_end">-80dp</dimen>
+    <dimen name="tab_circle_large_top">-72dp</dimen>
+    <dimen name="tab_circle_small_size">120dp</dimen>
+    <dimen name="tab_circle_small_end">-4dp</dimen>
+    <!-- 小さい円は帯の下の端にそろえる（176 - 120 = 56） -->
+    <dimen name="tab_circle_small_top">56dp</dimen>
+
+    <!-- 大きな数字（例：ホームの上部の日付）。Figma の Mobile/Display -->
+    <dimen name="text_display">52sp</dimen>
+    <dimen name="line_display">56sp</dimen>
+
+    <!--
+      ホームの「次の授業」カードの飾りの円（Figma：カードの左から 222、上から -34、大きさ 120）。
+      カードの幅 312 から右端を数えると 312 - 222 - 120 = -30 なので、右に 30dp はみ出す。
+      はみ出た所はカードの角に合わせて切り取られる（HomeFragment の clipToOutline）。
+    -->
+    <dimen name="next_lesson_circle_size">120dp</dimen>
+    <dimen name="next_lesson_circle_top">-34dp</dimen>
+    <dimen name="next_lesson_circle_end">-30dp</dimen>
+
+    <!-- 時間割の1行（m/TimelineRow）：左の時刻の列の幅と、今の授業のカードの枠の太さ（Figma のまま） -->
+    <dimen name="timeline_time_width">54dp</dimen>
+    <dimen name="stroke_timeline_current">1.5dp</dimen>
+
+    <!-- ホームの読込中（④）の仮の形の高さ（Figma のまま）：上の大きい形は「次の授業」のカード、下の2つは時間割の行の代わり -->
+    <dimen name="skeleton_card_height">150dp</dimen>
+    <dimen name="skeleton_row_height">64dp</dimen>
+
+    <!-- 副ボタン（白い面＋緑の枠。例：ホームの「もう一度読み込む」）の枠の太さ（Figma のまま） -->
+    <dimen name="stroke_secondary_button">1.5dp</dimen>
 </resources>

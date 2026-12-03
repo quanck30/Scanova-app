@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  バナー（Figma m/Banner）：入力欄に結びつかない結果（通信の失敗・完了など）を出す（画面設計書 4.1）。
+  左にアイコン、右にタイトルと本文。<include> で画面に入れ、文字は画面のコードが入れる。
+  このファイルは Type=Error（赤）の見た目。成功（緑）にするときは、コードで setBannerType（ui/common/Banner.kt）を呼ぶ。
+
+  accessibilityLiveRegion="polite"：出たとき・文字が変わったときに、読み上げ機能が自動で読む（U6）。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:accessibilityLiveRegion="polite"
+    android:background="@drawable/bg_banner"
+    android:backgroundTint="@color/color_error_bg"
+    android:orientation="horizontal"
+    android:padding="@dimen/space_16">
+
+    <ImageView
+        android:id="@+id/bannerIcon"
+        android:layout_width="@dimen/size_icon_note"
+        android:layout_height="@dimen/size_icon_note"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_error" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_12"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <!-- タイトル：エラーコードごとにアプリが持つ文（画面設計書 4.1） -->
+        <TextView
+            android:id="@+id/bannerTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.Scanova.Heading"
+            android:textColor="@color/color_error"
+            tools:text="情報を取得できませんでした" />
+
+        <!-- 本文：ふつうは API の message をそのまま出す。長さは決まらないので、バナーは中身に合わせて高くなる -->
+        <TextView
+            android:id="@+id/bannerBody"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_4"
+            android:textAppearance="@style/TextAppearance.Scanova.Caption"
+            android:textColor="@color/mobile_text"
+            tools:text="電波の状態を確認して、もう一度読み込んでください。" />
+    </LinearLayout>
+</LinearLayout>

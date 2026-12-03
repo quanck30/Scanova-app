@@ -69,6 +69,32 @@ class PasswordViewModelTest {
     }
 
     @Test
+    fun 最初はM010へ移る合図は出ていない() {
+        val viewModel = PasswordViewModel()
+
+        assertEquals(false, viewModel.navigateToDevice.value)
+    }
+
+    @Test
+    fun 設定するを押すとM010へ移る合図が出る() {
+        val viewModel = PasswordViewModel()
+
+        viewModel.onSubmitClicked()
+
+        assertEquals(true, viewModel.navigateToDevice.value)
+    }
+
+    @Test
+    fun M010へ移し終えたと伝えると合図が戻る() {
+        val viewModel = PasswordViewModel()
+        viewModel.onSubmitClicked()
+
+        viewModel.onNavigatedToDevice()
+
+        assertEquals(false, viewModel.navigateToDevice.value)
+    }
+
+    @Test
     fun 片方を表示してももう片方は隠れたまま() {
         val viewModel = PasswordViewModel()
 

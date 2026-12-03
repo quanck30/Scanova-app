@@ -8,7 +8,8 @@ import androidx.lifecycle.ViewModel
  * M-012 パスワード設定画面の状態を持つ ViewModel。
  * 考え方は LoginViewModel と同じ（画面を回転しても状態が消えないよう、ここに置く）。
  *
- * いまは「表示／隠す」と「ログイン画面に戻る」だけ。入力チェックや API（A-04）は後の変更で足す。
+ * いまは「表示／隠す」「ログイン画面に戻る」と、仮の「設定する」（M-010 へ移るだけ）。
+ * 入力チェックや API（A-04）は後の変更で足す。
  */
 class PasswordViewModel : ViewModel() {
 
@@ -22,6 +23,22 @@ class PasswordViewModel : ViewModel() {
     // 「ログイン画面へ戻ってほしい」という合図（考え方は LoginViewModel の navigateToPassword と同じ）
     private val _navigateToLogin = MutableLiveData(false)
     val navigateToLogin: LiveData<Boolean> = _navigateToLogin
+
+    // 「M-010（端末登録）へ移ってほしい」という合図
+    private val _navigateToDevice = MutableLiveData(false)
+    val navigateToDevice: LiveData<Boolean> = _navigateToDevice
+
+    /** 「設定する」が押されたとき */
+    fun onSubmitClicked() {
+        // 仮：入力チェックと API（A-04）を作るまでは、M-010 へ移るだけにする（画面を順に試すため）。
+        // 本当は、パスワードを変えたら M-001（ログイン）へ戻る（6.2）。
+        _navigateToDevice.value = true
+    }
+
+    /** Fragment が M-010 へ移し終えたときに呼ぶ。合図を false に戻す */
+    fun onNavigatedToDevice() {
+        _navigateToDevice.value = false
+    }
 
     /** 「ログイン画面に戻る」が押されたとき */
     fun onBackToLoginClicked() {

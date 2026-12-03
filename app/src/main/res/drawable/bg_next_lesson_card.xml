@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ホームの「次の授業」カード（m/NextLessonCard）の形：角 24 の四角。
+  色は状態（受付中・受付前・端末利用不可）で変わるので白にしておき、HomeFragment が backgroundTint で色を付ける。
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/mobile_white" />
+    <corners android:radius="@dimen/radius_24" />
+</shape>

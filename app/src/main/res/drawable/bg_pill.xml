@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  丸いラベル（例：「次の授業」カードの受付状態）の形。全体を丸くする（3.6）。
+  角の大きさを高さより十分大きくすると、左右の端が半円になる。色は使う側で backgroundTint を付ける。
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/mobile_white" />
+    <corners android:radius="999dp" />
+</shape>

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ホームの「次の授業」カード（Figma m/NextLessonCard）。fragment_home_content.xml から <include> で入れる。
+  状態は3つ：受付中（Open）・受付前（Before）・端末利用不可（Blocked）。
+  形と並びはどの状態も同じで、違うのは色とボタンを押せるかどうかだけ。
+  そのため、ここには形と並びだけを書き、色とボタンは HomeFragment が状態に合わせて付ける。
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nextLessonCard"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_next_lesson_card"
+    tools:backgroundTint="@color/mobile_accent">
+
+    <!-- 飾りの円。右上でカードからはみ出し、はみ出た所は切り取られる（HomeFragment の clipToOutline） -->
+    <View
+        android:id="@+id/nextLessonCircle"
+        android:layout_width="@dimen/next_lesson_circle_size"
+        android:layout_height="@dimen/next_lesson_circle_size"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="@dimen/next_lesson_circle_top"
+        android:layout_marginEnd="@dimen/next_lesson_circle_end"
+        android:alpha="0.55"
+        android:background="@drawable/bg_circle"
+        tools:backgroundTint="@color/mobile_accent_soft" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/space_20"
+        android:paddingTop="@dimen/space_16"
+        android:paddingEnd="@dimen/space_20"
+        android:paddingBottom="@dimen/space_16">
+
+        <!-- 時限と時刻（左）＋受付状態の丸いラベル（右） -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <!-- layout_width="0dp"＋layout_weight="1"：右のラベルの残りの幅をすべて使う -->
+            <TextView
+                android:id="@+id/nextLessonPeriod"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textAppearance="@style/TextAppearance.Scanova.Caption"
+                android:textColor="@color/mobile_white"
+                tools:text="1限 ・ 9:00〜10:30" />
+
+            <TextView
+                android:id="@+id/nextLessonPill"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_8"
+                android:background="@drawable/bg_pill"
+                android:paddingStart="@dimen/space_12"
+                android:paddingTop="@dimen/space_4"
+                android:paddingEnd="@dimen/space_12"
+                android:paddingBottom="@dimen/space_4"
+                android:textAppearance="@style/TextAppearance.Scanova.Chip"
+                tools:backgroundTint="@color/mobile_accent_tint"
+                tools:text="受付中"
+                tools:textColor="@color/mobile_accent_ink" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/nextLessonCourse"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_4"
+            android:textAppearance="@style/TextAppearance.Scanova.CardTitle"
+            android:textColor="@color/mobile_white"
+            tools:text="Javaプログラミング" />
+
+        <!-- 担当の先生・クラス -->
+        <TextView
+            android:id="@+id/nextLessonMeta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_4"
+            android:textAppearance="@style/TextAppearance.Scanova.Caption"
+            tools:text="鈴木 一郎 ・ 開発研究2 A"
+            tools:textColor="@color/mobile_accent_tint" />
+
+        <!--
+          「QRで出席する」（m/Button の OnColor：色付きカードの上の白いボタン）。
+          ・icon：文字の左にアイコンを出す。iconGravity="textStart" で、アイコンを文字にくっつけて中央に置く。
+          ・色（文字・アイコン）と押せるかどうかは HomeFragment が状態に合わせて決める。
+        -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/nextLessonQrButton"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/size_field"
+            android:layout_marginTop="@dimen/space_16"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:text="@string/home_qr_button"
+            android:textAppearance="@style/TextAppearance.Scanova.Button"
+            app:backgroundTint="@color/mobile_white"
+            app:cornerRadius="@dimen/radius_16"
+            app:icon="@drawable/ic_qr"
+            app:iconGravity="textStart"
+            app:iconPadding="@dimen/space_8"
+            app:iconSize="@dimen/size_icon_note"
+            tools:iconTint="@color/mobile_accent"
+            tools:textColor="@color/mobile_accent" />
+    </LinearLayout>
+</FrameLayout>

@@ -1,16 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  アプリでただ1つの Activity の画面。中身は NavHostFragment だけ。
-  NavHostFragment は「画面を入れる枠」で、app:navGraph の地図（nav_graph.xml）に従って Fragment を入れ替える。
-  app:defaultNavHost="true" で、端末の「戻る」を押したとき、アプリを閉じずに前の Fragment に戻る。
+  アプリでただ1つの Activity の画面。上に画面を入れる枠（NavHostFragment）、下に下のタブ。
+  ・NavHostFragment は「画面を入れる枠」で、app:navGraph の地図（nav_graph.xml）に従って Fragment を入れ替える。
+    app:defaultNavHost="true" で、端末の「戻る」を押したとき、アプリを閉じずに前の Fragment に戻る。
+  ・下のタブ（m/TabBar）は、タブの画面（ホーム・出席・申請・アカウント）のときだけ MainActivity が出す。
 -->
-<androidx.fragment.app.FragmentContainerView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
-    android:name="androidx.navigation.fragment.NavHostFragment"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    app:defaultNavHost="true"
-    app:navGraph="@navigation/nav_graph"
-    tools:context=".MainActivity" />
+    tools:context=".MainActivity">
+
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/navHost"
+        android:name="androidx.navigation.fragment.NavHostFragment"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:defaultNavHost="true"
+        app:layout_constraintBottom_toTopOf="@id/bottomNav"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:navGraph="@navigation/nav_graph" />
+
+    <!--
+      下の4つのタブ（m/TabBar：高さ 72、上に線、今のタブはアクセント色）。
+      ・最初は隠しておく（gone）。最初の画面はログインで、タブを出さないため。
+        gone のときは場所も取らないので、上の枠が画面の下まで伸びる。
+      ・今のタブのアイコンの後ろの丸い色の面（indicator）は、MainActivity で消す。
+      ・高さ（72dp＋ナビゲーションバー）と下の余白は MainActivity が決める。
+      ・paddingBottomSystemWindowInsets="false"：下のタブが自分で余白を取る仕組みを止める（MainActivity と二重にしないため）。
+    -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNav"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/size_tab_bar"
+        android:background="@drawable/bg_bottom_bar"
+        android:elevation="0dp"
+        android:minHeight="@dimen/size_tab_bar"
+        android:visibility="gone"
+        app:itemIconTint="@color/tab_item"
+        app:itemTextAppearanceActive="@style/TextAppearance.Scanova.Tab"
+        app:itemTextAppearanceInactive="@style/TextAppearance.Scanova.Tab"
+        app:itemTextColor="@color/tab_item"
+        app:labelVisibilityMode="labeled"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:menu="@menu/bottom_tabs"
+        app:paddingBottomSystemWindowInsets="false" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

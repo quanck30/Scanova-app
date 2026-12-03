@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  M-002 ホームの白いシートの中身。上から「次の授業」のカード、「今日の時間割」。
+
+  ホームはシートの中身全体をスクロールしない（HomeFragment の scrollsWholeSheet = false）。
+  「次の授業」と時間割の見出しは止めたまま、時間割の行だけをスクロールする（2026-12-03 Quân の決定）。
+  そのため、このレイアウトはシートに直接入り、シートの高さいっぱい（match_parent）を使う。
+  左右・上の余白も、ふつうの差し込み口（sheetContent）と同じ値をここで付ける。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/space_24"
+    android:paddingTop="@dimen/space_24"
+    android:paddingEnd="@dimen/space_24">
+
+    <!-- ⑦ 端末登録の直後のバナー（成功。シートの一番上。最初は隠す）。下との間は 12 -->
+    <include
+        android:id="@+id/registeredBanner"
+        layout="@layout/view_banner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/space_12"
+        android:visibility="gone"
+        tools:visibility="visible" />
+
+    <!-- ⑥ 端末利用不可のバナー（最初は隠す）。下との間は 12 -->
+    <include
+        android:id="@+id/deviceBanner"
+        layout="@layout/view_banner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/space_12"
+        android:visibility="gone"
+        tools:visibility="visible" />
+
+    <!-- ⑤ 取得失敗のバナー（最初は隠す）。下の見出しとの間は 12 -->
+    <include
+        android:id="@+id/errorBanner"
+        layout="@layout/view_banner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/space_12"
+        android:visibility="gone"
+        tools:visibility="visible" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:accessibilityHeading="true"
+        android:text="@string/home_next_lesson"
+        android:textAppearance="@style/TextAppearance.Scanova.Title"
+        tools:targetApi="28" />
+
+    <!--
+      <include>：別のファイルのレイアウト（view_next_lesson_card.xml）をここに入れる。
+      id を付けると、ViewBinding では content.nextLesson として、中の部品（nextLessonCourse など）に届く。
+    -->
+    <include
+        android:id="@+id/nextLesson"
+        layout="@layout/view_next_lesson_card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_12" />
+
+    <!--
+      ④ 読込中：カードと時間割の代わりに、灰色の仮の形（Skeleton）を3つ出す（最初は隠す）。
+      形だけでは読み上げ機能に伝わらないので、まとめて「読み込み中」と読ませる（contentDescription）。
+    -->
+    <LinearLayout
+        android:id="@+id/loadingSkeleton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_12"
+        android:contentDescription="@string/home_loading"
+        android:orientation="vertical"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/skeleton_card_height"
+            android:background="@drawable/bg_skeleton" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/skeleton_row_height"
+            android:layout_marginTop="@dimen/space_12"
+            android:background="@drawable/bg_skeleton" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/skeleton_row_height"
+            android:layout_marginTop="@dimen/space_12"
+            android:background="@drawable/bg_skeleton" />
+    </LinearLayout>
+
+    <!--
+      ⑤ 取得失敗：カードと時間割の代わりに出す（最初は隠す）。
+      面の形はカードと同じ角 24 の形（bg_next_lesson_card）を使い回し、backgroundTint でカードの地の色にする。
+    -->
+    <LinearLayout
+        android:id="@+id/errorBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_12"
+        android:background="@drawable/bg_next_lesson_card"
+        android:backgroundTint="@color/mobile_card"
+        android:orientation="vertical"
+        android:padding="@dimen/space_20"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/home_error_box"
+            android:textAppearance="@style/TextAppearance.Scanova.Body"
+            android:textColor="@color/mobile_text_sub" />
+
+        <!--
+          副ボタン（m/Button Type=Secondary）：白い面に緑の枠。
+          Widget.Material3.Button.OutlinedButton は「枠だけのボタン」の型。色と太さだけ Figma に合わせる
+        -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/reloadButton"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/size_field"
+            android:layout_marginTop="@dimen/space_12"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:text="@string/home_reload"
+            android:textAppearance="@style/TextAppearance.Scanova.Button"
+            android:textColor="@color/mobile_brand"
+            app:backgroundTint="@color/mobile_white"
+            app:cornerRadius="@dimen/radius_16"
+            app:strokeColor="@color/mobile_brand"
+            app:strokeWidth="@dimen/stroke_secondary_button" />
+    </LinearLayout>
+
+    <!--
+      ③ 授業なし：今日の授業が1つもないときだけ、カードと時間割の代わりに出す（最初は隠す）。
+      面の形はカードと同じ角 24 の形（bg_next_lesson_card）を使い回し、backgroundTint で薄い緑にする。
+    -->
+    <LinearLayout
+        android:id="@+id/noLessonBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_12"
+        android:background="@drawable/bg_next_lesson_card"
+        android:backgroundTint="@color/mobile_brand_tint"
+        android:orientation="vertical"
+        android:padding="@dimen/space_20"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/home_no_lesson_title"
+            android:textAppearance="@style/TextAppearance.Scanova.Heading"
+            android:textColor="@color/mobile_brand_ink" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_4"
+            android:text="@string/home_no_lesson_text"
+            android:textAppearance="@style/TextAppearance.Scanova.Caption"
+            android:textColor="@color/mobile_brand_ink" />
+    </LinearLayout>
+
+    <!--
+      見出し「今日の時間割」＋「すべて見る」（M-005 出席へ）。
+      「すべて見る」は Figma では高さ 20 だが、押せる所は 48dp 以上にする（U3）。
+      そのため行の高さが Figma（32）より 16 高くなるので、上下の間を 12 → 4 にして、見た目の位置を Figma に合わせる。
+    -->
+    <LinearLayout
+        android:id="@+id/timetableHeader"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_4"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:accessibilityHeading="true"
+            android:text="@string/home_timetable"
+            android:textAppearance="@style/TextAppearance.Scanova.Title"
+            tools:targetApi="28" />
+
+        <TextView
+            android:id="@+id/timetableAll"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:minHeight="@dimen/size_touch"
+            android:paddingStart="@dimen/space_8"
+            android:paddingEnd="@dimen/space_8"
+            android:text="@string/home_timetable_all"
+            android:textAppearance="@style/TextAppearance.Scanova.Label"
+            android:textColor="@color/mobile_brand" />
+    </LinearLayout>
+
+    <!--
+      時間割の行だけがスクロールする所。
+      layout_height="0dp"＋layout_weight="1"：上の部品を並べた残りの高さ（シートの下まで）をすべて使う。
+      上へスクロールすると、先にシートが画面名の下まで上がり、その後でこの中がスクロールする（BottomSheetBehavior）。
+    -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/timetableScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/space_4"
+        android:layout_weight="1">
+
+        <!-- 行（view_timeline_row.xml）は HomeFragment が授業の数だけ作って入れる。下の余白は最後の行の下に付く -->
+        <LinearLayout
+            android:id="@+id/timetableRows"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="@dimen/space_16" />
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

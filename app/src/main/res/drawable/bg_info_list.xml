@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- チェック付きの案内の一覧を囲む面 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/mobile_card" />
+    <corners android:radius="@dimen/radius_20" />
+</shape>

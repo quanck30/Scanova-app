@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  タブの画面（M-002・M-005・M-006・M-009）の共通の枠（3.5b「タブの画面」）。
+  TabScreenFragment がこの枠を作る。各画面がするのは次の2つだけ：
+    ・上部の「大きな文字＋2行の補足」（headerBig）に、画面ごとの文字を渡す（TabScreenFragment の showHeaderNumber）
+    ・白いシートの中（差し込み口 sheetContent）に、自分の中身を入れる
+
+  手続きの画面（ログイン・M-012・M-010）との違い：
+    ・あちらは画面全体がスクロールする。
+    ・こちらは緑の帯が動かず、白いシートが上下に動く（2026-12-03 Quân の決定）：
+      上へスクロールすると、まずシートが画面名（ロゴ＋「ホーム」など）のすぐ下まで上がり、
+      そこで止まってから、シートの中身がスクロールする。下へ戻すと逆の順に動く。
+      ロゴと画面名はいつも見えたまま、中身（時間割・履歴の一覧など）を広く見せるため。
+
+  CoordinatorLayout：中の部品どうしの動きを「behavior（振る舞い）」でつなぐ入れ物。
+  ここでは白いシートに BottomSheetBehavior（下から出るシートの動き）を付けて、上の動きを作る。
+-->
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/mobile_white">
+
+    <!-- ===== 上部の緑の帯（m/HeaderMain。高さ 176、動かない） ===== -->
+    <FrameLayout
+        android:id="@+id/header"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/size_tab_header"
+        android:background="@color/mobile_brand">
+
+        <!-- 飾りの円（大）。位置は右端から決める（dimens.xml のコメントを参照） -->
+        <View
+            android:layout_width="@dimen/tab_circle_large_size"
+            android:layout_height="@dimen/tab_circle_large_size"
+            android:layout_gravity="end"
+            android:layout_marginTop="@dimen/tab_circle_large_top"
+            android:layout_marginEnd="@dimen/tab_circle_large_end"
+            android:alpha="0.55"
+            android:background="@drawable/bg_circle"
+            android:backgroundTint="@color/mobile_brand_mid" />
+
+        <!-- 飾りの円（小） -->
+        <View
+            android:layout_width="@dimen/tab_circle_small_size"
+            android:layout_height="@dimen/tab_circle_small_size"
+            android:layout_gravity="end"
+            android:layout_marginTop="@dimen/tab_circle_small_top"
+            android:layout_marginEnd="@dimen/tab_circle_small_end"
+            android:alpha="0.35"
+            android:background="@drawable/bg_circle"
+            android:backgroundTint="@color/mobile_brand_pale" />
+
+        <!--
+          上の余白 16dp（Figma の 40 より小さくした。dimens.xml の size_tab_header を参照）。ステータスバーの分は、TabScreenFragment が
+          帯（header）の上の余白として足すので、ここでは足さない。
+        -->
+        <LinearLayout
+            android:id="@+id/headerContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/space_24"
+            android:paddingTop="@dimen/space_16"
+            android:paddingEnd="@dimen/space_24">
+
+            <!-- ロゴ＋画面名。白いシートは、上がりきるとこの行の 16dp 下で止まる（TabScreenFragment） -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="@dimen/size_logo_mark"
+                    android:layout_height="@dimen/size_logo_mark"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/logo_mark" />
+
+                <!-- 画面名は各画面が titleRes で渡す -->
+                <TextView
+                    android:id="@+id/title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_12"
+                    android:accessibilityHeading="true"
+                    android:textAppearance="@style/TextAppearance.Scanova.Heading"
+                    android:textColor="@color/mobile_white"
+                    tools:targetApi="28"
+                    tools:text="ホーム" />
+            </LinearLayout>
+
+            <!--
+              大きな文字＋2行の補足（m/HeaderMain の Type=Number。例：ホームの「19」＋「木曜日」＋「おはよう、山田さん」）。
+              どのタブの画面も同じ形で、文字だけが画面ごとに違う。文字は各画面が showHeaderNumber で渡す。
+              文字が来るまでは隠しておく（gone）。空の行の分だけ帯に余白ができないように。
+            -->
+            <LinearLayout
+                android:id="@+id/headerBig"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_8"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <TextView
+                    android:id="@+id/headerBigText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.Scanova.Display"
+                    tools:text="19" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_12"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/headerSub1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.Scanova.Label"
+                        android:textColor="@color/mobile_brand_tint"
+                        tools:text="木曜日" />
+
+                    <TextView
+                        android:id="@+id/headerSub2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.Scanova.Caption"
+                        android:textColor="@color/mobile_brand_tint"
+                        tools:text="おはよう、山田さん" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+
+    <!--
+      ===== 白いシート（ふだんは上端 136。上がりきると画面名のすぐ下） =====
+      ・layout_behavior：このシートに BottomSheetBehavior（下から出るシートの動き）を付ける。
+        中の NestedScrollView を上へスクロールすると、先にシートが上がり、上がりきってから中身がスクロールする。
+      ・behavior_hideable="false"：下へ引いても、シートを消さない（ふだんの位置で止まる）。
+      ・シートの高さと、ふだんの位置（peekHeight）は、画面の高さとステータスバーの高さで変わるので、
+        TabScreenFragment が決める（ここでは仮の値）。
+      ・gestureInsetBottomIgnored・padding〜SystemWindowInsets：BottomSheetBehavior は、ジェスチャーの操作の所や
+        ステータスバーの分を自分で足そうとする。位置は TabScreenFragment が全部決めるので、止める。
+      CoordinatorLayout は後に書いた部品が上に重なるので、シートは緑の帯の下の 40dp に重なって見える。
+    -->
+    <FrameLayout
+        android:id="@+id/sheet"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_sheet"
+        app:behavior_hideable="false"
+        app:gestureInsetBottomIgnored="true"
+        app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior"
+        app:paddingBottomSystemWindowInsets="false"
+        app:paddingLeftSystemWindowInsets="false"
+        app:paddingRightSystemWindowInsets="false"
+        app:paddingTopSystemWindowInsets="false">
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/sheetScroll"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <!-- 差し込み口②：画面ごとのシートの中身。上から縦に並べる -->
+            <LinearLayout
+                android:id="@+id/sheetContent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/space_24"
+                android:paddingTop="@dimen/space_24"
+                android:paddingEnd="@dimen/space_24"
+                android:paddingBottom="@dimen/space_16" />
+        </androidx.core.widget.NestedScrollView>
+    </FrameLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  M-003 QRコード読取（いまは枠だけ）。画面設計書 3.5b の「カメラ」の型：暗い画面＋戻る、結果は下から出るシート。
+  いまは暗い面だけ。カメラの映像・戻るボタン・結果のシートは、M-003 を作るときに入れる。
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/mobile_text" />
