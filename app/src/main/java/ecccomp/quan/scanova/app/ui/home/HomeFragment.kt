@@ -97,6 +97,12 @@ class HomeFragment : TabScreenFragment() {
             content.deviceBanner.root.isVisible = unavailable
         }
 
+        // 「QRで出席する」：M-003（QR読取）へ。
+        // 受付中（OPEN）以外ではボタンを押せなくしてある（showNextLesson）ので、押されるのは受付中のときだけ
+        content.nextLesson.nextLessonQrButton.setOnClickListener {
+            findNavController().navigate(R.id.action_home_to_qrScan)
+        }
+
         // 「すべて見る」：出席のタブ（M-005）へ。下のタブの色は MainActivity が画面に合わせて変える
         content.timetableAll.setOnClickListener {
             findNavController().navigate(R.id.attendanceFragment)
@@ -211,7 +217,6 @@ class HomeFragment : TabScreenFragment() {
         // 受付中のときだけ押せる。押せないときは Figma と同じく全体を 40% の濃さにする。
         // 色は上で「どの状態でも同じ1色」（colorOf）にしてあるので、押せなくしても
         // Material3 が自動で灰色に変えることはなく、薄くなるだけになる。
-        // 押したときの動き（M-003 QR読取へ移る）は、M-003 を作るときに足す
         val canScan = card.state == NextLessonState.OPEN
         view.nextLessonQrButton.isEnabled = canScan
         if (canScan) {

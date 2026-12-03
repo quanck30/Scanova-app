@@ -90,7 +90,13 @@
     <fragment
         android:id="@+id/homeFragment"
         android:name="ecccomp.quan.scanova.app.ui.home.HomeFragment"
-        android:label="@string/home_title" />
+        android:label="@string/home_title">
+
+        <!-- 「次の授業」カードの「QRで出席する」→ M-003。戻るとホームに戻る -->
+        <action
+            android:id="@+id/action_home_to_qrScan"
+            app:destination="@id/qrScanFragment" />
+    </fragment>
 
     <!-- M-005 出席状況・履歴 -->
     <fragment
@@ -109,5 +115,13 @@
         android:id="@+id/accountFragment"
         android:name="ecccomp.quan.scanova.app.ui.account.AccountFragment"
         android:label="@string/account_title" />
+
+    <!--
+      M-003 QRコード読取（いまは枠だけ）。下のタブの画面ではないので、MainActivity は下のタブを隠す。
+    -->
+    <fragment
+        android:id="@+id/qrScanFragment"
+        android:name="ecccomp.quan.scanova.app.ui.qr.QrScanFragment"
+        android:label="@string/qr_scan_title" />
 
 </navigation>

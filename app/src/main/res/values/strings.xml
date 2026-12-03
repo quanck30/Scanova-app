@@ -60,6 +60,7 @@
     <string name="attendance_title">出席</string>
     <string name="requests_title">申請</string>
     <string name="account_title">アカウント</string>
+    <string name="qr_scan_title">QRコード読取</string>
 
     <!-- M-002 ホーム。%1$s には学生の名前が入る -->
     <string name="home_greeting">おはよう、%1$sさん</string>
