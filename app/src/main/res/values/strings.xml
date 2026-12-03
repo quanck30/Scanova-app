@@ -78,4 +78,7 @@
     <string name="home_error_network_body">電波の状態を確認して、もう一度読み込んでください。</string>
     <string name="home_error_box">授業の情報を表示できません。</string>
     <string name="home_reload">もう一度読み込む</string>
+    <!-- ⑥ 端末利用不可のバナー。エラーの応答ではなく A-03 の端末の状態から出すので、文はアプリが持つ -->
+    <string name="home_device_unavailable_title">この端末では出席登録ができません</string>
+    <string name="home_device_unavailable_body">端末が「利用不可」になっています。担当の先生に連絡してください。</string>
 </resources>

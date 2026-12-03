@@ -17,7 +17,17 @@
     android:paddingTop="@dimen/space_24"
     android:paddingEnd="@dimen/space_24">
 
-    <!-- ⑤ 取得失敗のバナー（シートの一番上。最初は隠す）。下の見出しとの間は 12 -->
+    <!-- ⑥ 端末利用不可のバナー（シートの一番上。最初は隠す）。下との間は 12 -->
+    <include
+        android:id="@+id/deviceBanner"
+        layout="@layout/view_banner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/space_12"
+        android:visibility="gone"
+        tools:visibility="visible" />
+
+    <!-- ⑤ 取得失敗のバナー（最初は隠す）。下の見出しとの間は 12 -->
     <include
         android:id="@+id/errorBanner"
         layout="@layout/view_banner"

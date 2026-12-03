@@ -37,6 +37,13 @@ class HomeViewModelTest {
     }
 
     @Test
+    fun APIを作るまでは端末は使える状態になっている() {
+        val viewModel = HomeViewModel()
+
+        assertEquals(false, viewModel.deviceUnavailable.value)
+    }
+
+    @Test
     fun もう一度読み込むと読み込めた状態になる() {
         val viewModel = HomeViewModel()
 

@@ -27,6 +27,12 @@ class NextLessonTest {
     }
 
     @Test
+    fun UNAVAILABLEだけが端末利用不可() {
+        assertEquals(true, isDeviceUnavailable("UNAVAILABLE"))
+        assertEquals(false, isDeviceUnavailable("AVAILABLE"))
+    }
+
+    @Test
     fun ラベルはBLOCKEDなら端末の状態() {
         assertEquals("利用不可", nextLessonPillText(NextLessonState.BLOCKED, "受付中", "利用不可"))
     }

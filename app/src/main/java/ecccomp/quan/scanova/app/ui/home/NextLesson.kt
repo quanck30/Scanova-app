@@ -39,13 +39,21 @@ data class NextLessonCard(
  * 押しても DEVICE_UNAVAILABLE のエラーになるだけなので、先に理由を見せる（画面設計書 6.4 P4）。
  */
 fun nextLessonState(receptionStatus: String, deviceUsageStatus: String): NextLessonState {
-    if (deviceUsageStatus == "UNAVAILABLE") {
+    if (isDeviceUnavailable(deviceUsageStatus)) {
         return NextLessonState.BLOCKED
     }
     if (receptionStatus == "OPEN") {
         return NextLessonState.OPEN
     }
     return NextLessonState.BEFORE
+}
+
+/**
+ * 端末が「利用不可」か（A-03 の device.usageStatus が UNAVAILABLE）。
+ * 利用不可のときは、カードを BLOCKED にし、シートの上にエラーのバナーを出す（M-002 ⑥）。
+ */
+fun isDeviceUnavailable(deviceUsageStatus: String): Boolean {
+    return deviceUsageStatus == "UNAVAILABLE"
 }
 
 /**

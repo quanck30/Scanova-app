@@ -80,6 +80,13 @@ class HomeFragment : TabScreenFragment() {
             viewModel.reload()
         }
 
+        // ⑥ 端末利用不可のバナー。カードの QR ボタンを押せなくするだけでなく、理由を先に見せる（画面設計書 6.4 P4）
+        content.deviceBanner.bannerTitle.setText(R.string.home_device_unavailable_title)
+        content.deviceBanner.bannerBody.setText(R.string.home_device_unavailable_body)
+        viewModel.deviceUnavailable.observe(viewLifecycleOwner) { unavailable ->
+            content.deviceBanner.root.isVisible = unavailable
+        }
+
         // 「すべて見る」：出席のタブ（M-005）へ。下のタブの色は MainActivity が画面に合わせて変える
         content.timetableAll.setOnClickListener {
             findNavController().navigate(R.id.attendanceFragment)
