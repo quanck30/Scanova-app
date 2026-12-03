@@ -36,11 +36,44 @@
         android:layout_marginTop="@dimen/space_12" />
 
     <!--
+      ③ 授業なし：今日の授業が1つもないときだけ、カードと時間割の代わりに出す（最初は隠す）。
+      面の形はカードと同じ角 24 の形（bg_next_lesson_card）を使い回し、backgroundTint で薄い緑にする。
+    -->
+    <LinearLayout
+        android:id="@+id/noLessonBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_12"
+        android:background="@drawable/bg_next_lesson_card"
+        android:backgroundTint="@color/mobile_brand_tint"
+        android:orientation="vertical"
+        android:padding="@dimen/space_20"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/home_no_lesson_title"
+            android:textAppearance="@style/TextAppearance.Scanova.Heading"
+            android:textColor="@color/mobile_brand_ink" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_4"
+            android:text="@string/home_no_lesson_text"
+            android:textAppearance="@style/TextAppearance.Scanova.Caption"
+            android:textColor="@color/mobile_brand_ink" />
+    </LinearLayout>
+
+    <!--
       見出し「今日の時間割」＋「すべて見る」（M-005 出席へ）。
       「すべて見る」は Figma では高さ 20 だが、押せる所は 48dp 以上にする（U3）。
       そのため行の高さが Figma（32）より 16 高くなるので、上下の間を 12 → 4 にして、見た目の位置を Figma に合わせる。
     -->
     <LinearLayout
+        android:id="@+id/timetableHeader"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/space_4"
@@ -76,6 +109,7 @@
       上へスクロールすると、先にシートが画面名の下まで上がり、その後でこの中がスクロールする（BottomSheetBehavior）。
     -->
     <androidx.core.widget.NestedScrollView
+        android:id="@+id/timetableScroll"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginTop="@dimen/space_4"

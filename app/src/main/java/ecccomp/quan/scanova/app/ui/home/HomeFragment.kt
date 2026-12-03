@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import ecccomp.quan.scanova.app.R
@@ -78,6 +79,13 @@ class HomeFragment : TabScreenFragment() {
      * ただ、時間割は1日に最大5時限と少ないので、全部の行をそのまま作って縦に並べる方が簡単で読みやすい。
      */
     private fun showTimetable(rows: List<TimetableRow>) {
+        // ③ 授業なし：今日の授業が1つもないときは、「次の授業」のカードと時間割を隠し、案内だけを出す
+        val hasLessons = rows.isNotEmpty()
+        content.nextLesson.root.isVisible = hasLessons
+        content.timetableHeader.isVisible = hasLessons
+        content.timetableScroll.isVisible = hasLessons
+        content.noLessonBox.isVisible = !hasLessons
+
         val container = content.timetableRows
         // observe はデータが変わるたびに呼ばれるので、前に作った行を消してから作り直す
         container.removeAllViews()

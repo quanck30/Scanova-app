@@ -50,6 +50,12 @@ class HomeViewModel : ViewModel() {
      * TODO(Quân)：meta の担当の先生の名前は B-03 の応答にない。API をどうするか決めたら直す
      */
     private fun makeFakeTimetable(): List<TimetableRow> {
+        // ③ 授業なし を端末で見たいときは、fakeHasLessons を false にする（B-03 の items が空のときと同じ）
+        val fakeHasLessons = true
+        if (!fakeHasLessons) {
+            return emptyList()
+        }
+
         return listOf(
             TimetableRow(
                 start = "9:00",
