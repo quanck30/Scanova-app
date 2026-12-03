@@ -40,13 +40,37 @@ class MainActivity : AppCompatActivity() {
         // ・下は「ナビゲーションバー」と「キーボード」の大きい方。
         //   edge-to-edge にすると、AndroidManifest の adjustResize（キーボードの分だけ画面を縮める）が効かなくなる。
         //   そのため自分でキーボードの高さ（ime）を読んで余白にする。これがないと、キーボードが「ログイン」ボタンを隠す。
+        // ・ただし下のタブが出ているときは、ナビゲーションバーの分を取らない（キーボードの分だけ）。
+        //   ここで取ると、下のタブの下に何もない帯ができてしまう。代わりに下のタブ自身が
+        //   ナビゲーションバーの裏まで白い面を伸ばす（下の setOnApplyWindowInsetsListener(binding.bottomNav)）。
         ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             val keyboard = insets.getInsets(WindowInsetsCompat.Type.ime())
-            val bottom = maxOf(systemBars.bottom, keyboard.bottom)
+            val bottom = if (binding.bottomNav.isVisible) {
+                keyboard.bottom
+            } else {
+                maxOf(systemBars.bottom, keyboard.bottom)
+            }
             v.setPadding(systemBars.left, 0, systemBars.right, bottom)
             insets
         }
+
+        // 下のタブ：高さを「72dp＋ナビゲーションバーの高さ」にし、下にナビゲーションバーの分の余白を取る。
+        // こうすると、アイコンと文字は上の 72dp（Figma の m/TabBar と同じ）に並び、
+        // 白い面だけがナビゲーションバーの裏まで伸びる。
+        val tabBarHeight = resources.getDimensionPixelSize(R.dimen.size_tab_bar)
+        ViewCompat.setOnApplyWindowInsetsListener(binding.bottomNav) { v, insets ->
+            val navigationBarBottom = insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
+            v.setPadding(0, 0, 0, navigationBarBottom)
+            val params = v.layoutParams
+            params.height = tabBarHeight + navigationBarBottom
+            v.layoutParams = params
+            insets
+        }
+
+        // Material3 の下のタブは、今のタブのアイコンの後ろに丸い色の面（indicator）を出す。
+        // Figma にはないので出さない。XML の itemActiveIndicatorStyle="@null" では消えなかったため、ここで止める
+        binding.bottomNav.isItemActiveIndicatorEnabled = false
 
         // 画面を入れる枠（NavHostFragment）から、画面を移す係（NavController）を取り出す
         val navHost = supportFragmentManager.findFragmentById(R.id.navHost) as NavHostFragment
@@ -86,6 +110,9 @@ class MainActivity : AppCompatActivity() {
             if (tab != null) {
                 tab.isChecked = true
             }
+            // 下のタブを出したか隠したかで、画面の下の余白（上の setOnApplyWindowInsetsListener）が変わる。
+            // 余白は insets が届いたときにしか計算されないので、「もう一度計算して」と頼む
+            ViewCompat.requestApplyInsets(binding.main)
         }
     }
 }

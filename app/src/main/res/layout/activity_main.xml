@@ -29,10 +29,9 @@
       下の4つのタブ（m/TabBar：高さ 72、上に線、今のタブはアクセント色）。
       ・最初は隠しておく（gone）。最初の画面はログインで、タブを出さないため。
         gone のときは場所も取らないので、上の枠が画面の下まで伸びる。
-      ・itemActiveIndicatorStyle="@null"：Material3 は今のタブのアイコンの後ろに丸い色の面を出すが、
-        Figma にはないので出さない。
-      ・paddingBottomSystemWindowInsets="false"：下のタブは自分でナビゲーションバーの分の余白を取ろうとする。
-        MainActivity がすでに画面全体の下に余白を取っているので、二重にならないよう止める。
+      ・今のタブのアイコンの後ろの丸い色の面（indicator）は、MainActivity で消す。
+      ・高さ（72dp＋ナビゲーションバー）と下の余白は MainActivity が決める。
+      ・paddingBottomSystemWindowInsets="false"：下のタブが自分で余白を取る仕組みを止める（MainActivity と二重にしないため）。
     -->
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomNav"
@@ -42,7 +41,6 @@
         android:elevation="0dp"
         android:minHeight="@dimen/size_tab_bar"
         android:visibility="gone"
-        app:itemActiveIndicatorStyle="@null"
         app:itemIconTint="@color/tab_item"
         app:itemTextAppearanceActive="@style/TextAppearance.Scanova.Tab"
         app:itemTextAppearanceInactive="@style/TextAppearance.Scanova.Tab"
