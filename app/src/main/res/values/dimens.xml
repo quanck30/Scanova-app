@@ -162,4 +162,7 @@
     <!-- ホームの読込中（④）の仮の形の高さ（Figma のまま）：上の大きい形は「次の授業」のカード、下の2つは時間割の行の代わり -->
     <dimen name="skeleton_card_height">150dp</dimen>
     <dimen name="skeleton_row_height">64dp</dimen>
+
+    <!-- 副ボタン（白い面＋緑の枠。例：ホームの「もう一度読み込む」）の枠の太さ（Figma のまま） -->
+    <dimen name="stroke_secondary_button">1.5dp</dimen>
 </resources>

@@ -71,4 +71,11 @@
     <string name="home_no_lesson_text">出席状況や申請は下のタブから見られます。</string>
     <!-- 読込中の仮表示を、読み上げ機能に伝える文 -->
     <string name="home_loading">読み込み中</string>
+    <!--
+      ⑤ 取得失敗。通信できなかったとき（NETWORK_ERROR）は API の message がないので、タイトルも本文もアプリが持つ（画面設計書 4.1）
+    -->
+    <string name="home_error_title">情報を取得できませんでした</string>
+    <string name="home_error_network_body">電波の状態を確認して、もう一度読み込んでください。</string>
+    <string name="home_error_box">授業の情報を表示できません。</string>
+    <string name="home_reload">もう一度読み込む</string>
 </resources>

@@ -16,9 +16,18 @@ class HomeViewModel : ViewModel() {
     val studentName: LiveData<String> = _studentName
 
     // 仮：B-03 を呼ぶまでは、いつも「読み込めた」にしておく。
-    // ④ 読込中 を端末で見たいときは、HomeLoadState.LOADING にする
+    // ④ 読込中 を端末で見たいときは HomeLoadState.LOADING、⑤ 取得失敗 は HomeLoadState.ERROR にする
     private val _loadState = MutableLiveData(HomeLoadState.LOADED)
     val loadState: LiveData<HomeLoadState> = _loadState
+
+    /**
+     * 「もう一度読み込む」が押されたとき（⑤）。
+     * 仮：B-03 を作るまでは、読み込み直すと必ず成功したことにする。
+     * 本当は、ここで LOADING にしてから B-03 を呼び、結果で LOADED か ERROR にする。
+     */
+    fun reload() {
+        _loadState.value = HomeLoadState.LOADED
+    }
 
     private val _nextLesson = MutableLiveData(makeFakeNextLesson())
     val nextLesson: LiveData<NextLessonCard> = _nextLesson

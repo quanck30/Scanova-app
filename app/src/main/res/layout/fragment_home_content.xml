@@ -8,6 +8,7 @@
   左右・上の余白も、ふつうの差し込み口（sheetContent）と同じ値をここで付ける。
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -15,6 +16,16 @@
     android:paddingStart="@dimen/space_24"
     android:paddingTop="@dimen/space_24"
     android:paddingEnd="@dimen/space_24">
+
+    <!-- ⑤ 取得失敗のバナー（シートの一番上。最初は隠す）。下の見出しとの間は 12 -->
+    <include
+        android:id="@+id/errorBanner"
+        layout="@layout/view_banner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/space_12"
+        android:visibility="gone"
+        tools:visibility="visible" />
 
     <TextView
         android:layout_width="wrap_content"
@@ -65,6 +76,50 @@
             android:layout_height="@dimen/skeleton_row_height"
             android:layout_marginTop="@dimen/space_12"
             android:background="@drawable/bg_skeleton" />
+    </LinearLayout>
+
+    <!--
+      ⑤ 取得失敗：カードと時間割の代わりに出す（最初は隠す）。
+      面の形はカードと同じ角 24 の形（bg_next_lesson_card）を使い回し、backgroundTint でカードの地の色にする。
+    -->
+    <LinearLayout
+        android:id="@+id/errorBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_12"
+        android:background="@drawable/bg_next_lesson_card"
+        android:backgroundTint="@color/mobile_card"
+        android:orientation="vertical"
+        android:padding="@dimen/space_20"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/home_error_box"
+            android:textAppearance="@style/TextAppearance.Scanova.Body"
+            android:textColor="@color/mobile_text_sub" />
+
+        <!--
+          副ボタン（m/Button Type=Secondary）：白い面に緑の枠。
+          Widget.Material3.Button.OutlinedButton は「枠だけのボタン」の型。色と太さだけ Figma に合わせる
+        -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/reloadButton"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/size_field"
+            android:layout_marginTop="@dimen/space_12"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:text="@string/home_reload"
+            android:textAppearance="@style/TextAppearance.Scanova.Button"
+            android:textColor="@color/mobile_brand"
+            app:backgroundTint="@color/mobile_white"
+            app:cornerRadius="@dimen/radius_16"
+            app:strokeColor="@color/mobile_brand"
+            app:strokeWidth="@dimen/stroke_secondary_button" />
     </LinearLayout>
 
     <!--

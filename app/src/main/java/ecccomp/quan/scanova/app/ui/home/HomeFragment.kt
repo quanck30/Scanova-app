@@ -71,6 +71,15 @@ class HomeFragment : TabScreenFragment() {
             showSections()
         }
 
+        // ⑤ 取得失敗のバナーの文字。いまは通信の失敗（NETWORK_ERROR）だけなので、アプリの文を出す。
+        // SERVER_ERROR などのときは、本文に API の message をそのまま出すようにする（B-03 を作るとき）
+        content.errorBanner.bannerTitle.setText(R.string.home_error_title)
+        content.errorBanner.bannerBody.setText(R.string.home_error_network_body)
+
+        content.reloadButton.setOnClickListener {
+            viewModel.reload()
+        }
+
         // 「すべて見る」：出席のタブ（M-005）へ。下のタブの色は MainActivity が画面に合わせて変える
         content.timetableAll.setOnClickListener {
             findNavController().navigate(R.id.attendanceFragment)
@@ -86,6 +95,7 @@ class HomeFragment : TabScreenFragment() {
     /**
      * シートの中で、どのかたまりを出すかを決める。
      *   読込中（④）    … 灰色の仮の形だけ
+     *   取得失敗（⑤）  … エラーのバナーと「授業の情報を表示できません。」＋「もう一度読み込む」
      *   授業なし（③）  … 「今日の授業はありません」だけ
      *   ふつう（①）    … 「次の授業」のカードと時間割
      *
@@ -93,16 +103,21 @@ class HomeFragment : TabScreenFragment() {
      * 2つの observe でそれぞれ出し隠しをすると、後から呼ばれた方が前の結果を上書きしてしまうため、1か所にまとめる。
      */
     private fun showSections() {
-        val loading = viewModel.loadState.value == HomeLoadState.LOADING
+        val loadState = viewModel.loadState.value
+        val loading = loadState == HomeLoadState.LOADING
+        val failed = loadState == HomeLoadState.ERROR
+        val loaded = loadState == HomeLoadState.LOADED
         // ?: は「左が null なら右を使う」。まだ時間割が来ていないときは、空として扱う
         val rows = viewModel.timetable.value ?: emptyList()
         val hasLessons = rows.isNotEmpty()
 
         content.loadingSkeleton.isVisible = loading
-        content.noLessonBox.isVisible = !loading && !hasLessons
-        content.nextLesson.root.isVisible = !loading && hasLessons
-        content.timetableHeader.isVisible = !loading && hasLessons
-        content.timetableScroll.isVisible = !loading && hasLessons
+        content.errorBanner.root.isVisible = failed
+        content.errorBox.isVisible = failed
+        content.noLessonBox.isVisible = loaded && !hasLessons
+        content.nextLesson.root.isVisible = loaded && hasLessons
+        content.timetableHeader.isVisible = loaded && hasLessons
+        content.timetableScroll.isVisible = loaded && hasLessons
     }
 
     private fun showTimetable(rows: List<TimetableRow>) {

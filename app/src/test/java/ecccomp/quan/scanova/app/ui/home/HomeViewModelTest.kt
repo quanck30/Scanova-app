@@ -37,6 +37,15 @@ class HomeViewModelTest {
     }
 
     @Test
+    fun もう一度読み込むと読み込めた状態になる() {
+        val viewModel = HomeViewModel()
+
+        viewModel.reload()
+
+        assertEquals(HomeLoadState.LOADED, viewModel.loadState.value)
+    }
+
+    @Test
     fun APIを作るまでは時間割に見本の3つの授業が入り最初の授業だけが今の授業() {
         val viewModel = HomeViewModel()
 
