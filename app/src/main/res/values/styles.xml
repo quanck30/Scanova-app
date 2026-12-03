@@ -48,6 +48,14 @@
         <item name="android:textColor">@color/mobile_text</item>
     </style>
 
+    <!-- 大きな数字（例：ホームの上部の日付「19」）。Figma の Mobile/Display -->
+    <style name="TextAppearance.Scanova.Display" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textSize">@dimen/text_display</item>
+        <item name="lineHeight">@dimen/line_display</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/mobile_white</item>
+    </style>
+
     <!-- 小さな見出し（例：タブの画面の上部の画面名）。Figma の Mobile/Heading -->
     <style name="TextAppearance.Scanova.Heading" parent="TextAppearance.Material3.BodyLarge">
         <item name="android:textSize">@dimen/text_heading</item>

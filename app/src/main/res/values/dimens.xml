@@ -138,4 +138,8 @@
     <dimen name="tab_circle_small_size">120dp</dimen>
     <dimen name="tab_circle_small_end">-4dp</dimen>
     <dimen name="tab_circle_small_top">104dp</dimen>
+
+    <!-- 大きな数字（例：ホームの上部の日付）。Figma の Mobile/Display -->
+    <dimen name="text_display">52sp</dimen>
+    <dimen name="line_display">56sp</dimen>
 </resources>

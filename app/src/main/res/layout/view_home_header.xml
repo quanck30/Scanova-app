@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  M-002 ホームの上部の中身（m/HeaderMain の Type=Number）。
+  TabScreenFragment の差し込み口①（headerSlot）に入る：大きな日付の数字＋曜日＋あいさつ。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <!-- 今日の日にち（例：19）。HomeFragment が端末の日付から入れる -->
+    <TextView
+        android:id="@+id/dayNumber"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textAppearance="@style/TextAppearance.Scanova.Display"
+        tools:text="19" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_12"
+        android:orientation="vertical">
+
+        <!-- 曜日（例：木曜日） -->
+        <TextView
+            android:id="@+id/weekday"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.Scanova.Label"
+            android:textColor="@color/mobile_brand_tint"
+            tools:text="木曜日" />
+
+        <!-- あいさつ（例：おはよう、山田さん） -->
+        <TextView
+            android:id="@+id/greeting"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.Scanova.Caption"
+            android:textColor="@color/mobile_brand_tint"
+            tools:text="おはよう、山田さん" />
+    </LinearLayout>
+</LinearLayout>

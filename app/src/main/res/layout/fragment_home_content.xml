@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  M-002 ホームの白いシートの中身。TabScreenFragment の差し込み口②（sheetContent）に入る。
+  いまは見出し「次の授業」だけ。カード・時間割は次の変更で足す。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:accessibilityHeading="true"
+        android:text="@string/home_next_lesson"
+        android:textAppearance="@style/TextAppearance.Scanova.Title"
+        tools:targetApi="28" />
+</LinearLayout>
