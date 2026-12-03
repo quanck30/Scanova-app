@@ -29,6 +29,10 @@ class HomeFragment : TabScreenFragment() {
 
     override val titleRes = R.string.home_title
 
+    // シートの中身全体ではなく、時間割の行だけをスクロールする（fragment_home_content.xml）。
+    // シートを画面名の下まで上げる動きは、ほかのタブと同じ
+    override val scrollsWholeSheet = false
+
     override fun onCreateSheetContent(inflater: LayoutInflater, container: ViewGroup) {
         _content = FragmentHomeContentBinding.inflate(inflater, container, true)
     }

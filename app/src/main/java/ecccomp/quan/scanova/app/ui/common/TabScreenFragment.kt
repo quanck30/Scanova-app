@@ -45,6 +45,16 @@ abstract class TabScreenFragment : Fragment() {
     abstract fun onCreateSheetContent(inflater: LayoutInflater, container: ViewGroup)
 
     /**
+     * 白いシートの中身を、まるごとスクロールするか。
+     *   true（ふつう）：シートの中身全体がスクロールする。container は余白付きの縦の並び（sheetContent）。
+     *   false：中身全体はスクロールしない。container はシートそのもの（余白なし）で、
+     *          どこをスクロールさせるかは各画面が自分のレイアウトで決める
+     *          （例：ホームは「次の授業」を止めたまま、時間割の行だけをスクロールする）。
+     * どちらでも、シートを画面名の下まで上げる動き（placeSheet）は同じ。
+     */
+    open val scrollsWholeSheet = true
+
+    /**
      * 上部の画面名の下に「大きな文字＋2行の補足」を出す（m/HeaderMain の Type=Number）。
      * 例：ホームは showHeaderNumber("19", "木曜日", "おはよう、山田さん")。
      * 形はどのタブの画面も同じなので、ここ（親）が持ち、各画面は文字だけを渡す。
@@ -67,7 +77,16 @@ abstract class TabScreenFragment : Fragment() {
     ): View {
         _frame = ViewTabScreenBinding.inflate(inflater, container, false)
         frame.title.setText(titleRes)
-        onCreateSheetContent(inflater, frame.sheetContent)
+        if (scrollsWholeSheet) {
+            onCreateSheetContent(inflater, frame.sheetContent)
+        } else {
+            // 中身全体のスクロール（sheetScroll）は使わないので、隠すのではなくシートから取り外す。
+            // BottomSheetBehavior は、シートの中で最初に見つけたスクロールする部品と組んで動く
+            // （上へスクロールすると、先にシートを上げ、上がりきってからその部品をスクロールする）。
+            // sheetScroll が残っていると、それを選んでしまい、画面の本当のスクロールの部品と組めないことがある
+            frame.sheet.removeView(frame.sheetScroll)
+            onCreateSheetContent(inflater, frame.sheet)
+        }
         return frame.root
     }
 
