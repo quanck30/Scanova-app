@@ -1,13 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  M-002 ホームの白いシートの中身。TabScreenFragment の差し込み口②（sheetContent）に入る。
-  上から「次の授業」のカード、「今日の時間割」。
+  M-002 ホームの白いシートの中身。上から「次の授業」のカード、「今日の時間割」。
+
+  ホームはシート全体をスクロールしない（HomeFragment の scrollsWholeSheet = false）。
+  「次の授業」と時間割の見出しは止めたまま、時間割の行だけをスクロールする。
+  そのため、このレイアウトはシートに直接入り、シートの高さいっぱい（match_parent）を使う。
+  左右・上の余白も、ふつうの差し込み口（sheetContent）と同じ値をここで付ける。
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="vertical">
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/space_24"
+    android:paddingTop="@dimen/space_24"
+    android:paddingEnd="@dimen/space_24">
 
     <TextView
         android:layout_width="wrap_content"
@@ -63,11 +70,23 @@
             android:textColor="@color/mobile_brand" />
     </LinearLayout>
 
-    <!-- 時間割の行を入れる所。行（view_timeline_row.xml）は HomeFragment が授業の数だけ作って入れる -->
-    <LinearLayout
-        android:id="@+id/timetableRows"
+    <!--
+      時間割の行だけがスクロールする所。
+      layout_height="0dp"＋layout_weight="1"：上の部品を並べた残りの高さ（シートの下まで）をすべて使う。
+      行がその高さに入りきらないときだけ、中をスクロールできる。
+    -->
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="0dp"
         android:layout_marginTop="@dimen/space_4"
-        android:orientation="vertical" />
+        android:layout_weight="1">
+
+        <!-- 行（view_timeline_row.xml）は HomeFragment が授業の数だけ作って入れる。下の余白は最後の行の下に付く -->
+        <LinearLayout
+            android:id="@+id/timetableRows"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="@dimen/space_16" />
+    </androidx.core.widget.NestedScrollView>
 </LinearLayout>
