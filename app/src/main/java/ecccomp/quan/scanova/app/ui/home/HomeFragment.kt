@@ -64,6 +64,11 @@ class HomeFragment : TabScreenFragment() {
 
         viewModel.timetable.observe(viewLifecycleOwner) { rows ->
             showTimetable(rows)
+            showSections()
+        }
+
+        viewModel.loadState.observe(viewLifecycleOwner) {
+            showSections()
         }
 
         // 「すべて見る」：出席のタブ（M-005）へ。下のタブの色は MainActivity が画面に合わせて変える
@@ -78,14 +83,29 @@ class HomeFragment : TabScreenFragment() {
      * 一覧は RecyclerView（たくさんの行を、見えている分だけ作って使い回す部品）で作ることも多い。
      * ただ、時間割は1日に最大5時限と少ないので、全部の行をそのまま作って縦に並べる方が簡単で読みやすい。
      */
-    private fun showTimetable(rows: List<TimetableRow>) {
-        // ③ 授業なし：今日の授業が1つもないときは、「次の授業」のカードと時間割を隠し、案内だけを出す
+    /**
+     * シートの中で、どのかたまりを出すかを決める。
+     *   読込中（④）    … 灰色の仮の形だけ
+     *   授業なし（③）  … 「今日の授業はありません」だけ
+     *   ふつう（①）    … 「次の授業」のカードと時間割
+     *
+     * 読み込みの状態（loadState）と時間割（timetable）の2つで決まるので、どちらが変わってもここを呼ぶ。
+     * 2つの observe でそれぞれ出し隠しをすると、後から呼ばれた方が前の結果を上書きしてしまうため、1か所にまとめる。
+     */
+    private fun showSections() {
+        val loading = viewModel.loadState.value == HomeLoadState.LOADING
+        // ?: は「左が null なら右を使う」。まだ時間割が来ていないときは、空として扱う
+        val rows = viewModel.timetable.value ?: emptyList()
         val hasLessons = rows.isNotEmpty()
-        content.nextLesson.root.isVisible = hasLessons
-        content.timetableHeader.isVisible = hasLessons
-        content.timetableScroll.isVisible = hasLessons
-        content.noLessonBox.isVisible = !hasLessons
 
+        content.loadingSkeleton.isVisible = loading
+        content.noLessonBox.isVisible = !loading && !hasLessons
+        content.nextLesson.root.isVisible = !loading && hasLessons
+        content.timetableHeader.isVisible = !loading && hasLessons
+        content.timetableScroll.isVisible = !loading && hasLessons
+    }
+
+    private fun showTimetable(rows: List<TimetableRow>) {
         val container = content.timetableRows
         // observe はデータが変わるたびに呼ばれるので、前に作った行を消してから作り直す
         container.removeAllViews()

@@ -6,7 +6,7 @@ import androidx.lifecycle.ViewModel
 
 /**
  * M-002 ホームの状態を持つ ViewModel。
- * いまはあいさつに出す名前、「次の授業」カード、今日の時間割。
+ * いまはあいさつに出す名前、読み込みの状態、「次の授業」カード、今日の時間割。
  */
 class HomeViewModel : ViewModel() {
 
@@ -14,6 +14,11 @@ class HomeViewModel : ViewModel() {
     // 本当は A-03 の応答の利用者の名前を入れる。
     private val _studentName = MutableLiveData("山田")
     val studentName: LiveData<String> = _studentName
+
+    // 仮：B-03 を呼ぶまでは、いつも「読み込めた」にしておく。
+    // ④ 読込中 を端末で見たいときは、HomeLoadState.LOADING にする
+    private val _loadState = MutableLiveData(HomeLoadState.LOADED)
+    val loadState: LiveData<HomeLoadState> = _loadState
 
     private val _nextLesson = MutableLiveData(makeFakeNextLesson())
     val nextLesson: LiveData<NextLessonCard> = _nextLesson

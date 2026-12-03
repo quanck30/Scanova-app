@@ -158,4 +158,8 @@
     <!-- 時間割の1行（m/TimelineRow）：左の時刻の列の幅と、今の授業のカードの枠の太さ（Figma のまま） -->
     <dimen name="timeline_time_width">54dp</dimen>
     <dimen name="stroke_timeline_current">1.5dp</dimen>
+
+    <!-- ホームの読込中（④）の仮の形の高さ（Figma のまま）：上の大きい形は「次の授業」のカード、下の2つは時間割の行の代わり -->
+    <dimen name="skeleton_card_height">150dp</dimen>
+    <dimen name="skeleton_row_height">64dp</dimen>
 </resources>

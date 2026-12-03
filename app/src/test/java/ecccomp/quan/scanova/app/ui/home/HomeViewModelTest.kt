@@ -30,6 +30,13 @@ class HomeViewModelTest {
     }
 
     @Test
+    fun APIを作るまでは読み込めた状態になっている() {
+        val viewModel = HomeViewModel()
+
+        assertEquals(HomeLoadState.LOADED, viewModel.loadState.value)
+    }
+
+    @Test
     fun APIを作るまでは時間割に見本の3つの授業が入り最初の授業だけが今の授業() {
         val viewModel = HomeViewModel()
 
