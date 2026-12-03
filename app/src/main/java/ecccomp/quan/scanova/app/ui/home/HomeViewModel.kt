@@ -35,6 +35,12 @@ class HomeViewModel : ViewModel() {
         _loadState.value = HomeLoadState.LOADED
     }
 
+    // 端末を登録した直後か（true ならシートの上に成功のバナーを出す。M-002 ⑦）。
+    // 仮：⑦ を端末で見たいときは true にする。
+    // TODO(Quân)：本当は M-010（端末登録）の成功の後に一度だけ true にする（M-010 からホームへ移るときに知らせる）
+    private val _justRegistered = MutableLiveData(false)
+    val justRegistered: LiveData<Boolean> = _justRegistered
+
     // 端末が利用不可か（true ならシートの上にバナーを出す。M-002 ⑥）
     private val _deviceUnavailable = MutableLiveData(isDeviceUnavailable(fakeDeviceUsageStatus))
     val deviceUnavailable: LiveData<Boolean> = _deviceUnavailable

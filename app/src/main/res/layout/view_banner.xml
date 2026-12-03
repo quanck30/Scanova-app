@@ -2,7 +2,7 @@
 <!--
   バナー（Figma m/Banner）：入力欄に結びつかない結果（通信の失敗・完了など）を出す（画面設計書 4.1）。
   左にアイコン、右にタイトルと本文。<include> で画面に入れ、文字は画面のコードが入れる。
-  いまは Type=Error（赤）の見た目だけ。案内・成功の色は、使う画面を作るときに足す。
+  このファイルは Type=Error（赤）の見た目。成功（緑）にするときは、コードで setBannerType（ui/common/Banner.kt）を呼ぶ。
 
   accessibilityLiveRegion="polite"：出たとき・文字が変わったときに、読み上げ機能が自動で読む（U6）。
 -->

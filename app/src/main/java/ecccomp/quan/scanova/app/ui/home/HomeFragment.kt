@@ -12,7 +12,9 @@ import androidx.navigation.fragment.findNavController
 import ecccomp.quan.scanova.app.R
 import ecccomp.quan.scanova.app.databinding.FragmentHomeContentBinding
 import ecccomp.quan.scanova.app.databinding.ViewTimelineRowBinding
+import ecccomp.quan.scanova.app.ui.common.BannerType
 import ecccomp.quan.scanova.app.ui.common.TabScreenFragment
+import ecccomp.quan.scanova.app.ui.common.setBannerType
 import java.time.LocalDate
 
 /**
@@ -78,6 +80,14 @@ class HomeFragment : TabScreenFragment() {
 
         content.reloadButton.setOnClickListener {
             viewModel.reload()
+        }
+
+        // ⑦ 端末登録の直後のバナー（成功の見た目にする）
+        setBannerType(content.registeredBanner, BannerType.SUCCESS)
+        content.registeredBanner.bannerTitle.setText(R.string.home_registered_title)
+        content.registeredBanner.bannerBody.setText(R.string.home_registered_body)
+        viewModel.justRegistered.observe(viewLifecycleOwner) { justRegistered ->
+            content.registeredBanner.root.isVisible = justRegistered
         }
 
         // ⑥ 端末利用不可のバナー。カードの QR ボタンを押せなくするだけでなく、理由を先に見せる（画面設計書 6.4 P4）

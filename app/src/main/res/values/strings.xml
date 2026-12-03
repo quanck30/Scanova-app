@@ -81,4 +81,7 @@
     <!-- ⑥ 端末利用不可のバナー。エラーの応答ではなく A-03 の端末の状態から出すので、文はアプリが持つ -->
     <string name="home_device_unavailable_title">この端末では出席登録ができません</string>
     <string name="home_device_unavailable_body">端末が「利用不可」になっています。担当の先生に連絡してください。</string>
+    <!-- ⑦ 端末登録の直後のバナー（M-010 の登録が成功した後に一度だけ出す。画面設計書 6.3 P3） -->
+    <string name="home_registered_title">この端末を登録しました</string>
+    <string name="home_registered_body">QRで出席登録ができます。</string>
 </resources>
