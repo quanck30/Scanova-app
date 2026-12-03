@@ -33,9 +33,6 @@ class HomeFragment : TabScreenFragment() {
 
     override val titleRes = R.string.home_title
 
-    // シート全体はスクロールせず、時間割の行だけをスクロールする（fragment_home_content.xml）
-    override val scrollsWholeSheet = false
-
     override fun onCreateHeaderContent(inflater: LayoutInflater, container: ViewGroup) {
         _header = ViewHomeHeaderBinding.inflate(inflater, container, true)
     }

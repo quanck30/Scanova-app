@@ -46,15 +46,6 @@ abstract class TabScreenFragment : Fragment() {
     open fun onCreateHeaderContent(inflater: LayoutInflater, container: ViewGroup) {
     }
 
-    /**
-     * 白いシートの中身を、まるごとスクロールするか。
-     *   true（ふつう）：シートの中身全体がスクロールする。container は余白付きの縦の並び（sheetContent）。
-     *   false：シートはスクロールしない。container はシートそのもの（余白なし）で、
-     *          どこをスクロールさせるかは各画面が自分のレイアウトで決める
-     *          （例：ホームは「次の授業」を止めたまま、時間割だけをスクロールする）。
-     */
-    open val scrollsWholeSheet = true
-
     // final：子の画面ではこの関数を上書きできないようにする。
     // 子が上書きすると枠が作られなくなるため。子は上の2つの関数だけを書く。
     final override fun onCreateView(
@@ -65,13 +56,7 @@ abstract class TabScreenFragment : Fragment() {
         _frame = ViewTabScreenBinding.inflate(inflater, container, false)
         frame.title.setText(titleRes)
         onCreateHeaderContent(inflater, frame.headerSlot)
-        if (scrollsWholeSheet) {
-            onCreateSheetContent(inflater, frame.sheetContent)
-        } else {
-            // シート全体のスクロール（sheetScroll）を使わないので隠し、中身はシートに直接入れる
-            frame.sheetScroll.visibility = View.GONE
-            onCreateSheetContent(inflater, frame.sheet)
-        }
+        onCreateSheetContent(inflater, frame.sheetContent)
         return frame.root
     }
 
