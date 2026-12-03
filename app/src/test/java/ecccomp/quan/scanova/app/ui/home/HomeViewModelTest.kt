@@ -28,4 +28,16 @@ class HomeViewModelTest {
         assertEquals("Javaプログラミング", card.courseName)
         assertEquals("受付中", card.pillText)
     }
+
+    @Test
+    fun APIを作るまでは時間割に見本の3つの授業が入り最初の授業だけが今の授業() {
+        val viewModel = HomeViewModel()
+
+        val rows = viewModel.timetable.value!!
+        assertEquals(3, rows.size)
+        assertEquals("Javaプログラミング", rows[0].courseName)
+        assertEquals(true, rows[0].isCurrent)
+        assertEquals(false, rows[1].isCurrent)
+        assertEquals(false, rows[2].isCurrent)
+    }
 }

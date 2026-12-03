@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   M-002 ホームの白いシートの中身。TabScreenFragment の差し込み口②（sheetContent）に入る。
-  いまは見出し「次の授業」とそのカード。時間割は次の変更で足す。
+  上から「次の授業」のカード、「今日の時間割」。
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
@@ -27,4 +27,47 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/space_12" />
+
+    <!--
+      見出し「今日の時間割」＋「すべて見る」（M-005 出席へ）。
+      「すべて見る」は Figma では高さ 20 だが、押せる所は 48dp 以上にする（U3）。
+      そのため行の高さが Figma（32）より 16 高くなるので、上下の間を 12 → 4 にして、見た目の位置を Figma に合わせる。
+    -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_4"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:accessibilityHeading="true"
+            android:text="@string/home_timetable"
+            android:textAppearance="@style/TextAppearance.Scanova.Title"
+            tools:targetApi="28" />
+
+        <TextView
+            android:id="@+id/timetableAll"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:minHeight="@dimen/size_touch"
+            android:paddingStart="@dimen/space_8"
+            android:paddingEnd="@dimen/space_8"
+            android:text="@string/home_timetable_all"
+            android:textAppearance="@style/TextAppearance.Scanova.Label"
+            android:textColor="@color/mobile_brand" />
+    </LinearLayout>
+
+    <!-- 時間割の行を入れる所。行（view_timeline_row.xml）は HomeFragment が授業の数だけ作って入れる -->
+    <LinearLayout
+        android:id="@+id/timetableRows"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_4"
+        android:orientation="vertical" />
 </LinearLayout>

@@ -65,4 +65,6 @@
     <string name="home_greeting">おはよう、%1$sさん</string>
     <string name="home_next_lesson">次の授業</string>
     <string name="home_qr_button">QRで出席する</string>
+    <string name="home_timetable">今日の時間割</string>
+    <string name="home_timetable_all">すべて見る</string>
 </resources>

@@ -151,4 +151,8 @@
     <dimen name="next_lesson_circle_size">120dp</dimen>
     <dimen name="next_lesson_circle_top">-34dp</dimen>
     <dimen name="next_lesson_circle_end">-30dp</dimen>
+
+    <!-- 時間割の1行（m/TimelineRow）：左の時刻の列の幅と、今の授業のカードの枠の太さ（Figma のまま） -->
+    <dimen name="timeline_time_width">54dp</dimen>
+    <dimen name="stroke_timeline_current">1.5dp</dimen>
 </resources>

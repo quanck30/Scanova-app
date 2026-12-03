@@ -6,7 +6,7 @@ import androidx.lifecycle.ViewModel
 
 /**
  * M-002 ホームの状態を持つ ViewModel。
- * いまはあいさつに出す名前と「次の授業」カード。時間割のデータは次の変更で足す。
+ * いまはあいさつに出す名前、「次の授業」カード、今日の時間割。
  */
 class HomeViewModel : ViewModel() {
 
@@ -17,6 +17,9 @@ class HomeViewModel : ViewModel() {
 
     private val _nextLesson = MutableLiveData(makeFakeNextLesson())
     val nextLesson: LiveData<NextLessonCard> = _nextLesson
+
+    private val _timetable = MutableLiveData(makeFakeTimetable())
+    val timetable: LiveData<List<TimetableRow>> = _timetable
 
     /**
      * 仮：B-03（指定日の自分の授業回）と A-03（ログイン状態の取得）を作るまでは、Figma の見本と同じ値を出す。
@@ -39,6 +42,42 @@ class HomeViewModel : ViewModel() {
             // TODO(Quân)：担当の先生・クラスは B-03 の応答にない。API をどうするか決めたら直す
             meta = "鈴木 一郎 ・ 開発研究2 A",
             pillText = nextLessonPillText(state, receptionStatusLabel, deviceUsageStatusLabel)
+        )
+    }
+
+    /**
+     * 仮：B-03（指定日の自分の授業回）を作るまでは、Figma の見本と同じ3つの授業を出す。
+     * TODO(Quân)：meta の担当の先生の名前は B-03 の応答にない。API をどうするか決めたら直す
+     */
+    private fun makeFakeTimetable(): List<TimetableRow> {
+        return listOf(
+            TimetableRow(
+                start = "9:00",
+                end = "10:30",
+                courseName = "Javaプログラミング",
+                meta = "1限 ・ 鈴木 一郎",
+                status = "UNREGISTERED",
+                statusLabel = "未登録",
+                isCurrent = isCurrentLesson("OPEN")
+            ),
+            TimetableRow(
+                start = "10:40",
+                end = "12:10",
+                courseName = "データベース",
+                meta = "2限 ・ 佐藤 花子",
+                status = "EXCUSED",
+                statusLabel = "公欠",
+                isCurrent = isCurrentLesson("NOT_STARTED")
+            ),
+            TimetableRow(
+                start = "13:30",
+                end = "15:00",
+                courseName = "英語コミュニケーション",
+                meta = "3限 ・ 田中 誠",
+                status = "UNREGISTERED",
+                statusLabel = "未登録",
+                isCurrent = isCurrentLesson("NOT_STARTED")
+            )
         )
     }
 }

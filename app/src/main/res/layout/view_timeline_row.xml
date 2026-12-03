@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  時間割の1行（Figma m/TimelineRow）。左に開始・終了の時刻、右に授業のカード。
+  授業の数は日によって違う（最大5時限）ので、HomeFragment が授業の数だけこのレイアウトを作って並べる。
+  カードの背景（ふつう／今の授業）と出席状態のラベルの色は、HomeFragment が決める。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal">
+
+    <!-- 時刻の列（右そろえ） -->
+    <LinearLayout
+        android:layout_width="@dimen/timeline_time_width"
+        android:layout_height="wrap_content"
+        android:gravity="end"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/timelineStart"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.Scanova.Heading"
+            tools:text="9:00" />
+
+        <TextView
+            android:id="@+id/timelineEnd"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.Scanova.Caption"
+            tools:text="10:30" />
+    </LinearLayout>
+
+    <!-- 授業のカード。layout_width="0dp"＋layout_weight="1"：時刻の列の残りの幅をすべて使う -->
+    <LinearLayout
+        android:id="@+id/timelineCard"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_16"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/space_16"
+        android:paddingTop="@dimen/space_12"
+        android:paddingEnd="@dimen/space_16"
+        android:paddingBottom="@dimen/space_12"
+        tools:background="@drawable/bg_timeline_card_current">
+
+        <!-- 科目名（左）＋出席状態のラベル（右） -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/timelineCourse"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textAppearance="@style/TextAppearance.Scanova.Heading"
+                tools:text="Javaプログラミング" />
+
+            <!-- 出席状態（m/StatusChip）。文字は API の statusLabel をそのまま出す（U1：色だけで示さない） -->
+            <TextView
+                android:id="@+id/timelineStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_8"
+                android:background="@drawable/bg_pill"
+                android:paddingStart="@dimen/space_12"
+                android:paddingTop="@dimen/space_4"
+                android:paddingEnd="@dimen/space_12"
+                android:paddingBottom="@dimen/space_4"
+                android:textAppearance="@style/TextAppearance.Scanova.Chip"
+                tools:backgroundTint="@color/status_unregistered_bg"
+                tools:text="未登録"
+                tools:textColor="@color/status_unregistered_fg" />
+        </LinearLayout>
+
+        <!-- 時限・担当の先生 -->
+        <TextView
+            android:id="@+id/timelineMeta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_8"
+            android:textAppearance="@style/TextAppearance.Scanova.Caption"
+            tools:text="1限 ・ 鈴木 一郎" />
+    </LinearLayout>
+</LinearLayout>

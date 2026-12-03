@@ -7,14 +7,16 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
 import ecccomp.quan.scanova.app.R
 import ecccomp.quan.scanova.app.databinding.FragmentHomeContentBinding
 import ecccomp.quan.scanova.app.databinding.ViewHomeHeaderBinding
+import ecccomp.quan.scanova.app.databinding.ViewTimelineRowBinding
 import ecccomp.quan.scanova.app.ui.common.TabScreenFragment
 import java.time.LocalDate
 
 /**
- * M-002 ホーム（いまは上部の日付・あいさつと「次の授業」カード）。
+ * M-002 ホーム（いまは上部の日付・あいさつ、「次の授業」カード、今日の時間割）。
  * 緑の帯と白いシートの枠は、親の TabScreenFragment が作る。
  * ここでは2つの差し込み口に、ホームだけの中身を入れる。
  */
@@ -58,6 +60,56 @@ class HomeFragment : TabScreenFragment() {
 
         viewModel.nextLesson.observe(viewLifecycleOwner) { card ->
             showNextLesson(card)
+        }
+
+        viewModel.timetable.observe(viewLifecycleOwner) { rows ->
+            showTimetable(rows)
+        }
+
+        // 「すべて見る」：出席のタブ（M-005）へ。下のタブの色は MainActivity が画面に合わせて変える
+        content.timetableAll.setOnClickListener {
+            findNavController().navigate(R.id.attendanceFragment)
+        }
+    }
+
+    /**
+     * 今日の時間割を、授業の数だけ行（view_timeline_row.xml）を作って並べる。
+     *
+     * 一覧は RecyclerView（たくさんの行を、見えている分だけ作って使い回す部品）で作ることも多い。
+     * ただ、時間割は1日に最大5時限と少ないので、全部の行をそのまま作って縦に並べる方が簡単で読みやすい。
+     */
+    private fun showTimetable(rows: List<TimetableRow>) {
+        val container = content.timetableRows
+        // observe はデータが変わるたびに呼ばれるので、前に作った行を消してから作り直す
+        container.removeAllViews()
+
+        val rowGap = resources.getDimensionPixelSize(R.dimen.space_12)
+        for ((index, row) in rows.withIndex()) {
+            // 第3引数 false：ここではまだ container に入れない（下で間の余白を決めてから addView で入れる）
+            val rowView = ViewTimelineRowBinding.inflate(layoutInflater, container, false)
+            rowView.timelineStart.text = row.start
+            rowView.timelineEnd.text = row.end
+            rowView.timelineCourse.text = row.courseName
+            rowView.timelineMeta.text = row.meta
+            rowView.timelineStatus.text = row.statusLabel
+
+            val chipColors = statusChipColors(row.status)
+            rowView.timelineStatus.setTextColor(colorOf(chipColors.text))
+            rowView.timelineStatus.backgroundTintList = colorOf(chipColors.background)
+
+            if (row.isCurrent) {
+                rowView.timelineCard.setBackgroundResource(R.drawable.bg_timeline_card_current)
+            } else {
+                rowView.timelineCard.setBackgroundResource(R.drawable.bg_timeline_card)
+            }
+
+            // 2行目からは、上の行との間を 12 あける（Figma）
+            if (index > 0) {
+                val params = rowView.root.layoutParams as ViewGroup.MarginLayoutParams
+                params.topMargin = rowGap
+                rowView.root.layoutParams = params
+            }
+            container.addView(rowView.root)
         }
     }
 
