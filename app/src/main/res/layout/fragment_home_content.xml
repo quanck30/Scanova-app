@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   M-002 ホームの白いシートの中身。TabScreenFragment の差し込み口②（sheetContent）に入る。
-  いまは見出し「次の授業」だけ。カード・時間割は次の変更で足す。
+  いまは見出し「次の授業」とそのカード。時間割は次の変更で足す。
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
@@ -16,4 +16,15 @@
         android:text="@string/home_next_lesson"
         android:textAppearance="@style/TextAppearance.Scanova.Title"
         tools:targetApi="28" />
+
+    <!--
+      <include>：別のファイルのレイアウト（view_next_lesson_card.xml）をここに入れる。
+      id を付けると、ViewBinding では content.nextLesson として、中の部品（nextLessonCourse など）に届く。
+    -->
+    <include
+        android:id="@+id/nextLesson"
+        layout="@layout/view_next_lesson_card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_12" />
 </LinearLayout>

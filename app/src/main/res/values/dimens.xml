@@ -142,4 +142,13 @@
     <!-- 大きな数字（例：ホームの上部の日付）。Figma の Mobile/Display -->
     <dimen name="text_display">52sp</dimen>
     <dimen name="line_display">56sp</dimen>
+
+    <!--
+      ホームの「次の授業」カードの飾りの円（Figma：カードの左から 222、上から -34、大きさ 120）。
+      カードの幅 312 から右端を数えると 312 - 222 - 120 = -30 なので、右に 30dp はみ出す。
+      はみ出た所はカードの角に合わせて切り取られる（HomeFragment の clipToOutline）。
+    -->
+    <dimen name="next_lesson_circle_size">120dp</dimen>
+    <dimen name="next_lesson_circle_top">-34dp</dimen>
+    <dimen name="next_lesson_circle_end">-30dp</dimen>
 </resources>

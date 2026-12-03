@@ -56,6 +56,13 @@
         <item name="android:textColor">@color/mobile_white</item>
     </style>
 
+    <!-- 丸いラベルの文字（例：「次の授業」カードの受付状態）。Figma の Mobile/Chip（Medium は bold で代わりにする） -->
+    <style name="TextAppearance.Scanova.Chip" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textSize">@dimen/text_caption</item>
+        <item name="lineHeight">@dimen/line_caption</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
     <!-- 小さな見出し（例：タブの画面の上部の画面名）。Figma の Mobile/Heading -->
     <style name="TextAppearance.Scanova.Heading" parent="TextAppearance.Material3.BodyLarge">
         <item name="android:textSize">@dimen/text_heading</item>

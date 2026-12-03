@@ -18,4 +18,14 @@ class HomeViewModelTest {
 
         assertEquals("山田", viewModel.studentName.value)
     }
+
+    @Test
+    fun APIを作るまでは次の授業に見本の受付中の授業が入っている() {
+        val viewModel = HomeViewModel()
+
+        val card = viewModel.nextLesson.value!!
+        assertEquals(NextLessonState.OPEN, card.state)
+        assertEquals("Javaプログラミング", card.courseName)
+        assertEquals("受付中", card.pillText)
+    }
 }
