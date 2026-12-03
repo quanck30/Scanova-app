@@ -10,7 +10,6 @@ import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import ecccomp.quan.scanova.app.R
 import ecccomp.quan.scanova.app.databinding.FragmentHomeContentBinding
-import ecccomp.quan.scanova.app.databinding.ViewHomeHeaderBinding
 import ecccomp.quan.scanova.app.databinding.ViewTimelineRowBinding
 import ecccomp.quan.scanova.app.ui.common.TabScreenFragment
 import java.time.LocalDate
@@ -18,24 +17,17 @@ import java.time.LocalDate
 /**
  * M-002 ホーム（いまは上部の日付・あいさつ、「次の授業」カード、今日の時間割）。
  * 緑の帯と白いシートの枠は、親の TabScreenFragment が作る。
- * ここでは2つの差し込み口に、ホームだけの中身を入れる。
+ * ここでは、上部に出す文字（日付・あいさつ）と、白いシートの中身を決める。
  */
 class HomeFragment : TabScreenFragment() {
 
-    // 差し込み口ごとに binding を持つ。持ち方は LoginFragment と同じ（画面が消えたら null に戻す）
-    private var _header: ViewHomeHeaderBinding? = null
-    private val header get() = _header!!
-
+    // シートの中身の binding。持ち方は LoginFragment と同じ（画面が消えたら null に戻す）
     private var _content: FragmentHomeContentBinding? = null
     private val content get() = _content!!
 
     private val viewModel: HomeViewModel by viewModels()
 
     override val titleRes = R.string.home_title
-
-    override fun onCreateHeaderContent(inflater: LayoutInflater, container: ViewGroup) {
-        _header = ViewHomeHeaderBinding.inflate(inflater, container, true)
-    }
 
     override fun onCreateSheetContent(inflater: LayoutInflater, container: ViewGroup) {
         _content = FragmentHomeContentBinding.inflate(inflater, container, true)
@@ -47,11 +39,14 @@ class HomeFragment : TabScreenFragment() {
 
         // 日付は端末の今日の日付。画面を開くたびに作り直すので、日付が変わっても次に開けば新しい日になる
         val today = LocalDate.now()
-        header.dayNumber.text = dayNumberText(today)
-        header.weekday.text = weekdayText(today)
 
+        // 上部の「大きな文字＋2行の補足」：日にち・曜日・あいさつ。形は親（TabScreenFragment）が持つ
         viewModel.studentName.observe(viewLifecycleOwner) { name ->
-            header.greeting.text = getString(R.string.home_greeting, name)
+            showHeaderNumber(
+                dayNumberText(today),
+                weekdayText(today),
+                getString(R.string.home_greeting, name)
+            )
         }
 
         // 飾りの円の、カードからはみ出た所を描かない。
@@ -172,7 +167,6 @@ class HomeFragment : TabScreenFragment() {
 
     override fun onDestroyView() {
         super.onDestroyView()
-        _header = null
         _content = null
     }
 }

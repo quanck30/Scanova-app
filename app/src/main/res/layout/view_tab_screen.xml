@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   タブの画面（M-002・M-005・M-006・M-009）の共通の枠（3.5b「タブの画面」）。
-  TabScreenFragment がこの枠を作り、各画面は自分の中身を2つの「差し込み口」に入れる：
-    ・headerSlot   … 上部の緑の帯の、画面名の下（例：ホームの大きな日付）
-    ・sheetContent … 白いシートの中
+  TabScreenFragment がこの枠を作る。各画面がするのは次の2つだけ：
+    ・上部の「大きな文字＋2行の補足」（headerBig）に、画面ごとの文字を渡す（TabScreenFragment の showHeaderNumber）
+    ・白いシートの中（差し込み口 sheetContent）に、自分の中身を入れる
 
   手続きの画面（ログイン・M-012・M-010）との違い：
     ・あちらは画面全体がスクロールする。
@@ -90,12 +90,51 @@
                     tools:text="ホーム" />
             </LinearLayout>
 
-            <!-- 差し込み口①：画面ごとの上部の中身（なくてもよい） -->
-            <FrameLayout
-                android:id="@+id/headerSlot"
+            <!--
+              大きな文字＋2行の補足（m/HeaderMain の Type=Number。例：ホームの「19」＋「木曜日」＋「おはよう、山田さん」）。
+              どのタブの画面も同じ形で、文字だけが画面ごとに違う。文字は各画面が showHeaderNumber で渡す。
+              文字が来るまでは隠しておく（gone）。空の行の分だけ帯に余白ができないように。
+            -->
+            <LinearLayout
+                android:id="@+id/headerBig"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_8" />
+                android:layout_marginTop="@dimen/space_8"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <TextView
+                    android:id="@+id/headerBigText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.Scanova.Display"
+                    tools:text="19" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_12"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/headerSub1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.Scanova.Label"
+                        android:textColor="@color/mobile_brand_tint"
+                        tools:text="木曜日" />
+
+                    <TextView
+                        android:id="@+id/headerSub2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.Scanova.Caption"
+                        android:textColor="@color/mobile_brand_tint"
+                        tools:text="おはよう、山田さん" />
+                </LinearLayout>
+            </LinearLayout>
         </LinearLayout>
     </FrameLayout>
 

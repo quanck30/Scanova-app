@@ -19,7 +19,8 @@ import ecccomp.quan.scanova.app.databinding.ViewTabScreenBinding
  *
  * 各画面はこのクラスを継承して、次の2つを書くだけでよい：
  *   ・titleRes：上部に出す画面名
- *   ・onCreateSheetContent：白いシートの中身（必要なら onCreateHeaderContent で上部の中身も）
+ *   ・onCreateSheetContent：白いシートの中身
+ * 上部の「大きな文字＋2行の補足」は、showHeaderNumber に文字を渡して出す。
  *
  * abstract（抽象）クラスは「そのままでは使えず、継承して足りない所を埋めて使う」クラス。
  * Laravel で、共通の処理を持つ親の Controller を作り、各 Controller が extends するのと同じ考え方。
@@ -44,14 +45,21 @@ abstract class TabScreenFragment : Fragment() {
     abstract fun onCreateSheetContent(inflater: LayoutInflater, container: ViewGroup)
 
     /**
-     * 上部の緑の帯の、画面名の下の中身を作る（例：ホームの大きな日付）。
-     * open は「上書きしてもよい」という意味。書かない画面は、何も入れない（空のまま）。
+     * 上部の画面名の下に「大きな文字＋2行の補足」を出す（m/HeaderMain の Type=Number）。
+     * 例：ホームは showHeaderNumber("19", "木曜日", "おはよう、山田さん")。
+     * 形はどのタブの画面も同じなので、ここ（親）が持ち、各画面は文字だけを渡す。
+     *
+     * protected：このクラスと、継承した子の画面からだけ呼べる（外のクラスからは呼べない）。Java・PHP の protected と同じ。
      */
-    open fun onCreateHeaderContent(inflater: LayoutInflater, container: ViewGroup) {
+    protected fun showHeaderNumber(bigText: String, sub1: String, sub2: String) {
+        frame.headerBigText.text = bigText
+        frame.headerSub1.text = sub1
+        frame.headerSub2.text = sub2
+        frame.headerBig.visibility = View.VISIBLE
     }
 
     // final：子の画面ではこの関数を上書きできないようにする。
-    // 子が上書きすると枠が作られなくなるため。子は上の2つの関数だけを書く。
+    // 子が上書きすると枠が作られなくなるため。子は titleRes と onCreateSheetContent だけを書く。
     final override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -59,7 +67,6 @@ abstract class TabScreenFragment : Fragment() {
     ): View {
         _frame = ViewTabScreenBinding.inflate(inflater, container, false)
         frame.title.setText(titleRes)
-        onCreateHeaderContent(inflater, frame.headerSlot)
         onCreateSheetContent(inflater, frame.sheetContent)
         return frame.root
     }
